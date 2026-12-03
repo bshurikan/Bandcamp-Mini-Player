@@ -6,13 +6,13 @@
 
 **Compact, fully featured Bandcamp streaming app for Windows 10/11.**
 
-Formerly **Beni's Bandcamp Player** — same project, open-sourced and renamed.
+Formerly **Beni's Bandcamp Player** - same project, open-sourced and renamed.
 
-Preview Bandcamp releases quickly and conveniently before purchasing (**Note:** This app plays Bandcamp’s free 128kbps streams — support the artists to get full-quality downloads for your favorite music player like MusicBee, foobar2000, VLC, etc).
+Preview Bandcamp releases quickly and conveniently before purchasing (**Note:** This app plays Bandcamp’s free 128kbps streams - support the artists to get full-quality downloads for your favorite music player like MusicBee, foobar2000, VLC, etc).
 
-**License:** [MIT](LICENSE) — source is available; community ports to macOS and Linux are welcome. Official packaged builds today target Windows. See [Legal & Ethical Use](#legal--ethical-use) and `EULA.txt` for Bandcamp-related terms.
+**License:** [MIT](LICENSE) - source is available; community ports to macOS and Linux are welcome. Official packaged builds today target Windows. See [Legal & Ethical Use](#legal--ethical-use) and `EULA.txt` for Bandcamp-related terms.
 
-> **Development note:** Large parts of this codebase were built with AI coding assistants under human direction. Treat it as a living project — review changes, report issues, and expect ongoing cleanup as it opens up.
+> **Development note:** This project has been overhauled using AI coding assistants under human direction. Treat it as a living project - review changes, report issues, and expect ongoing cleanup as it opens up.
 
 <div align="center">
 
