@@ -1,5 +1,0 @@
-# Where defaults live (fresh launch, no settings.json)
-# modules/player_window.py in _apply_settings_defaults
-
-# Where startup toasts live
-# modules/widgets.py in LOADING_OVERLAY_TIPS

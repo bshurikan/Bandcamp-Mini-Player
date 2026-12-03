@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Post-4.2.0 follow-ups: Client Challenge hardening for native HTTP, Following feed dig + digest popup, and a few UX nits. Open-source / rebrand prep below (no new packaged release yet).
 
 ### Added
-- **Open source (MIT)**: `LICENSE`, rewritten README / `EULA.txt` (Bandcamp disclaimer retained), `.gitignore` for user data and build artifacts. Source tree intended for GitHub (`Bandcamp-Mini-Player`; former `Beni-BandcampPlayer` redirects).
+- **Open source (MIT)**: `LICENSE`, rewritten README / `EULA.txt` (Bandcamp disclaimer retained), `.gitignore` for user data and build artifacts. Source tree on GitHub (`Bandcamp-Mini-Player`; former `Beni-BandcampPlayer` redirects). Public tree trimmed (session docs, design working folders, local debug helpers kept local-only).
 - **AppData migration** on startup: copies `%APPDATA%` / `%LOCALAPPDATA%\Bandcamp Tools\Beni's Bandcamp Player` → `...\Bandcamp Mini Player` (session, fan state, auth backups, cache) without deleting the legacy folders.
 - **New from Following**: create/refresh a dig playlist from your Bandcamp following feed (new albums & tracks from artists and labels you follow) — no Interesting marks; list stays refreshable.
 - **Following Digest**: modeless themed popup (account menu → Following Digest…) with cover art, Play / Add / Wishlist per release, Refresh, and Open Dig Playlist. Optional startup via Settings → General **or** account-menu **Show Digest on Startup**. Short-lived feed cache.

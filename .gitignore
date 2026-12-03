@@ -67,16 +67,37 @@ webengine_storage/
 Backups/
 _internal/
 - images -/
+- Assets -/
+docs/
+NATIVE_ROADMAP.md
+bandcamp_vanity_redirect_cache.json
+launcher_manifest - *.json
+
+# Local-only launch / debug helpers (keep App_Launch.bat + Build_* in repo)
+App_Launch_Debug*.bat
+App_Launch_Helper_Debug*.bat
+App_Launch_Simulate_Crash_Recovery.bat
+App_Launch_Test_Real_Crash.bat
+Cursor-Cleanup*.bat
+Icon_Browser.bat
+run_icon_browser.py
 
 # Scratch / local-only trees
 ~modules/
+modules/~*
+
 ~bandcamp_pl_gui.py
 modules - */
 -- */
 - Cursor *
 *.lnk
+*.psd
+*.eps
 NUL
 _tmp_*.py
+tools/- Backup -/
+tools/~*
+tools/process_monitor_gui_settings.json
 
 # Secrets
 .env
