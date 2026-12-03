@@ -61,9 +61,10 @@ Album navigation, Digest Preview, and idle/startup work got a focused pass after
 - Playlist album numbering shifting when nested playing-album tracks are open (numbers now skip nested track rows).
 
 ### Distribution
-- Packaging stamps **4.2.1** (app `__version__`, Inno Setup → `BenisBandcampPlayer-Setup-4.2.1`, PE version resources, `launcher_manifest.json`).
+- Packaging stamps **4.2.1** (app `__version__`, Inno Setup → `BandcampMiniPlayer-Setup-4.2.1`, PE version resources, `launcher_manifest.json`).
+- **Installer branding:** wizard / Start Menu / desktop shortcuts / uninstall UI use **Bandcamp Mini Player**; Setup filename is `BandcampMiniPlayer-Setup-4.2.1.exe`. Packaged launcher exe basename remains `Beni's Bandcamp Player.exe` this release (matches existing installs). `AppId` unchanged; `UsePreviousAppDir=yes` so upgrades keep the prior install folder.
 - **New launcher build required** (version stamp + update manifest URLs/SHA for in-app updates).
-- In-app Update ZIP: `BandcampMiniPlayer-4.2.1-Update.zip` (full replace over the app folder; settings/playlists preserved). Existing **4.2.0** installs can use the in-app updater once this release is published.
+- In-app Update ZIP: `BandcampMiniPlayer-4.2.1-Update.zip` (full replace over the app folder; settings/playlists preserved). Public update channel stays release-page-only until publish (`update_package_url` empty on main).
 
 ## [4.2.0] - 2026-11-22
 

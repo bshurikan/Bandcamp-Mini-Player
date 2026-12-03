@@ -43,7 +43,7 @@ echo Installer build completed successfully!
 echo ========================================
 echo.
 echo Output folder: %OUT%\
-dir /b "%OUT%\BenisBandcampPlayer-Setup-4.0.exe" 2>nul
+dir /b "%OUT%\BandcampMiniPlayer-Setup-*.exe" 2>nul
 echo.
 goto :done
 

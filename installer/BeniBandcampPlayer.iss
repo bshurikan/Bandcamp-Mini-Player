@@ -1,15 +1,16 @@
-; Inno Setup script for Beni's Bandcamp Player (PyInstaller onedir dist)
+; Inno Setup script for Bandcamp Mini Player (PyInstaller onedir dist)
 ; Compile with Build_Inno_Installer.bat or:
 ;   "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\BeniBandcampPlayer.iss
 
-#define MyAppName "Beni's Bandcamp Player"
+#define MyAppName "Bandcamp Mini Player"
 #define MyAppVersion "4.2.1"
 #define MyAppVersionFull "4.2.1.0"
 #define MyAppPublisher "bshurikan"
 #define MyAppURL "https://github.com/bshurikan/Bandcamp-Mini-Player"
+; Packaged launcher basename still matches the PyInstaller onedir output this release.
 #define MyAppExeName "Beni's Bandcamp Player.exe"
-#define MyAppSetupFileBase "BenisBandcampPlayer-Setup-4.2.1"
-; Relative to this .iss file (installer\)
+#define MyAppSetupFileBase "BandcampMiniPlayer-Setup-4.2.1"
+; Relative to this .iss file (installer\) — dist folder name follows packaged exe branding.
 #define DistDir "..\dist\Beni's Bandcamp Player"
 #define MyAppAssocName MyAppName
 #define MyAppAssocExt ".bbp"
@@ -51,7 +52,7 @@ ChangesAssociations=no
 ; Start menu folder is not chosen on a separate wizard page — use the startmenu task on Additional Tasks.
 DisableProgramGroupPage=yes
 DisableWelcomePage=no
-UsePreviousAppDir=no
+UsePreviousAppDir=yes
 ; Large PyInstaller folder — show install progress
 ShowComponentSizes=no
 
@@ -61,7 +62,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [Messages]
 WizardSelectDir=Install Location
 SelectDirDesc=%n
-SelectDirLabel3=Beni's Bandcamp Player will be installed in the following folder:
+SelectDirLabel3=Bandcamp Mini Player will be installed in the following folder:
 
 [Tasks]
 Name: "startmenu"; Description: "Create Start menu shortcuts"; GroupDescription: "{cm:AdditionalIcons}"
@@ -85,7 +86,7 @@ Name: "{autodesktop}\Safe Mode for {#MyAppName}"; Filename: "{app}\Launch_Safe_M
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
 ; Dist folder is validated at compile time by [Files] Source entries.
-; In [Code], spell Beni's as Beni''s inside Pascal string literals.
+; Display name has no apostrophe. Legacy install folder Beni''s still referenced for upgrades/uninstall purge.
 
 [Code]
 var
@@ -99,7 +100,7 @@ begin
   WizardForm.DirBrowseButton.Enabled := DirPageAdvancedCheck.Checked;
   DirPageWarningLabel.Visible := DirPageAdvancedCheck.Checked;
   if not DirPageAdvancedCheck.Checked then
-    WizardForm.DirEdit.Text := ExpandConstant('{localappdata}\Beni''s Bandcamp Player');
+    WizardForm.DirEdit.Text := ExpandConstant('{localappdata}\Bandcamp Mini Player');
 end;
 
 procedure InitializeWizard;
@@ -176,9 +177,14 @@ begin
     PatchUninstallStringForCustomUi;
 end;
 
-function LocalBeniAppDir: String;
+function LocalLegacyAppDir: String;
 begin
   Result := ExpandConstant('{localappdata}') + '\Beni''s Bandcamp Player';
+end;
+
+function LocalAppDir: String;
+begin
+  Result := ExpandConstant('{localappdata}') + '\Bandcamp Mini Player';
 end;
 
 function LocalBandcampToolsDir: String;
@@ -209,7 +215,8 @@ end;
 
 procedure PurgeUserData;
 begin
-  TryDeleteDir(LocalBeniAppDir);
+  TryDeleteDir(LocalAppDir);
+  TryDeleteDir(LocalLegacyAppDir);
   TryDeleteDir(LocalBandcampToolsDir);
   TryDeleteDir(RoamingBandcampToolsDir);
 end;
@@ -248,7 +255,7 @@ begin
   Form.ClientHeight := FormHeight;
   Form.Position := poScreenCenter;
   Form.BorderStyle := bsDialog;
-  Form.Caption := 'Uninstall Beni''s Bandcamp Player';
+  Form.Caption := 'Uninstall Bandcamp Mini Player';
 
   IntroLabel := TLabel.Create(Form);
   IntroLabel.Parent := Form;
@@ -259,7 +266,7 @@ begin
   IntroLabel.AutoSize := False;
   IntroLabel.WordWrap := True;
   IntroLabel.Caption :=
-    FmtMessage(SetupMessage(msgConfirmUninstall), ['Beni''s Bandcamp Player']);
+    FmtMessage(SetupMessage(msgConfirmUninstall), ['Bandcamp Mini Player']);
 
   RemoveDataCheck := TNewCheckBox.Create(Form);
   RemoveDataCheck.Parent := Form;
@@ -342,7 +349,7 @@ procedure ShowUninstallCompleteMessage;
 var
   Msg: String;
 begin
-  Msg := FmtMessage(SetupMessage(msgUninstalledAll), ['Beni''s Bandcamp Player']);
+  Msg := FmtMessage(SetupMessage(msgUninstalledAll), ['Bandcamp Mini Player']);
   if ShouldPurgeUserData then
     Msg :=
       Msg + #13#10#13#10 +

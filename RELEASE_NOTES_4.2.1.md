@@ -4,7 +4,7 @@ Since **v4.2.0 (Native Playback)** this build adds Following Digest, a large per
 
 ## Updating
 
-- **Recommended:** run Setup (`BenisBandcampPlayer-Setup-4.2.1.exe`), or extract the Update ZIP over your existing app folder.
+- **Recommended:** run Setup (`BandcampMiniPlayer-Setup-4.2.1.exe`), or extract the Update ZIP over your existing app folder.
 - Settings, playlists, and library are preserved.
 - If you already have **4.2.0**, the in-app updater can apply the Update ZIP once this release is published.
 
