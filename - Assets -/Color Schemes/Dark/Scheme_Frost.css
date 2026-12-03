@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Frost (icy blue-whites and silver) */
+
+:root {
+  --bg-main: #1a2028;
+  --bg-raised: #101418;
+  --bg-hover: #2a3440;
+  --bg-pressed: #3d4a58;
+  --bg-overlay: #141a20;
+  --text-primary: #e8f0f8;
+  --text-secondary: #a0b8d0;
+  --text-disabled: #6a8098;
+  --accent: #78a8c8;
+  --accent-hover: #98c8e8;
+  --accent-muted: #5888a8;
+  --border: #2a3848;
+  --border-strong: #3a4860;
+  --loading-accent: #88b8d8;
+  --icon-default: #e8f0f8;
+}

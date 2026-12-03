@@ -1,0 +1,25 @@
+2026-03-15 18:55:54  Script started - log at D:\Apps\Personal\Bandcamp (Python)\Beni's Bandcamp Player\hotkeys_log.txt
+2026-03-15 18:55:59  Hotkey: playpause
+2026-03-15 18:55:59    WaitNamedPipe OK
+2026-03-15 18:55:59    CreateFile OK, handle=636
+2026-03-15 18:57:12  Script started - log at D:\Apps\Personal\Bandcamp (Python)\Beni's Bandcamp Player\hotkeys_log.txt
+2026-03-15 18:57:22  Hotkey: playpause
+2026-03-15 18:57:22    WaitNamedPipe OK
+2026-03-15 18:57:22    CreateFile OK, handle=860
+2026-03-15 19:12:53  Script started - log at D:\Apps\Personal\Bandcamp (Python)\Beni's Bandcamp Player\hotkeys_log.txt
+2026-03-15 19:12:58  Hotkey: playpause
+2026-03-15 19:12:58    WaitNamedPipe OK
+2026-03-15 19:12:58    CreateFile OK, handle=716
+2026-03-15 19:12:58    WriteFile OK, bytesWritten=10 -> Result: OK
+2026-03-15 19:12:59  Hotkey: playpause
+2026-03-15 19:12:59    WaitNamedPipe OK
+2026-03-15 19:12:59    CreateFile OK, handle=716
+2026-03-15 19:12:59    WriteFile OK, bytesWritten=10 -> Result: OK
+2026-03-15 19:13:01  Hotkey: playpause
+2026-03-15 19:13:01    WaitNamedPipe OK
+2026-03-15 19:13:01    CreateFile OK, handle=716
+2026-03-15 19:13:01    WriteFile OK, bytesWritten=10 -> Result: OK
+2026-03-15 19:13:01  Hotkey: playpause
+2026-03-15 19:13:01    WaitNamedPipe OK
+2026-03-15 19:13:01    CreateFile OK, handle=716
+2026-03-15 19:13:01    WriteFile OK, bytesWritten=10 -> Result: OK

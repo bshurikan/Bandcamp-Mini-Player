@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Terracotta (earthy clay and rust) */
+
+:root {
+  --bg-main: #261e1a;
+  --bg-raised: #1a1410;
+  --bg-hover: #3d3228;
+  --bg-pressed: #5a4a40;
+  --bg-overlay: #201a18;
+  --text-primary: #f0e8e4;
+  --text-secondary: #c8a898;
+  --text-disabled: #7a6a60;
+  --accent: #b85848;
+  --accent-hover: #d07868;
+  --accent-muted: #8a4030;
+  --border: #4a3a35;
+  --border-strong: #5a4a45;
+  --loading-accent: #c06858;
+  --icon-default: #f0e8e4;
+}

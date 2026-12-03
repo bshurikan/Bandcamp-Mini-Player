@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Amber (golden hour warmth) */
+
+:root {
+  --bg-main: #251e14;
+  --bg-raised: #18120a;
+  --bg-hover: #3d3220;
+  --bg-pressed: #5a4a30;
+  --bg-overlay: #1f1a10;
+  --text-primary: #f0e8dc;
+  --text-secondary: #c8b090;
+  --text-disabled: #7a6a50;
+  --accent: #d4a030;
+  --accent-hover: #e8b848;
+  --accent-muted: #a07820;
+  --border: #4a3a28;
+  --border-strong: #5a4a38;
+  --loading-accent: #c49428;
+  --icon-default: #f0e8dc;
+}

@@ -1,0 +1,18 @@
+/* saved-from-url: https://omrilahav.bandcamp.com/album/tubelectric-guitar-a-tribute-to-jazz-jackrabbit-2 */
+:root {
+  --bg-main: #112933;
+  --bg-raised: #1a1a1a;
+  --bg-hover: #3a3a3a;
+  --bg-pressed: #4a4a4a;
+  --bg-overlay: #212121;
+  --text-primary: #bec0f8;
+  --text-secondary: #b0b0b0;
+  --text-disabled: #666666;
+  --accent: #26e690;
+  --accent-hover: #26e690;
+  --accent-muted: #3a7bc8;
+  --border: #3a3a3a;
+  --border-strong: #4a4a4a;
+  --loading-accent: #1da0c3;
+  --icon-default: #bec0f8;
+}

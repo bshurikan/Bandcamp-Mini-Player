@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Ocean (light): blues and teals */
+
+:root {
+  --bg-main: #e8f4f8;
+  --bg-raised: #ffffff;
+  --bg-hover: #d8eaf0;
+  --bg-pressed: #c8e0e8;
+  --bg-overlay: #f0f8fa;
+  --text-primary: #1e1e1e;
+  --text-secondary: #505050;
+  --text-disabled: #909090;
+  --accent: #0077BE;
+  --accent-hover: #0090d8;
+  --accent-muted: #005F8A;
+  --border: #b0d0e0;
+  --border-strong: #80b0c8;
+  --loading-accent: #1481C2;
+  --icon-default: #1e1e1e;
+}

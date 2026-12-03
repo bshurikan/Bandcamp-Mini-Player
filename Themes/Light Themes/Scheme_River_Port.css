@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - River Port (light): arctic / navy light */
+
+:root {
+  --bg-main: #eef4fa;
+  --bg-raised: #ffffff;
+  --bg-hover: #dce8f4;
+  --bg-pressed: #c8dce8;
+  --bg-overlay: #f2f6fc;
+  --text-primary: #1e1e1e;
+  --text-secondary: #505050;
+  --text-disabled: #909090;
+  --accent: #0066b8;
+  --accent-hover: #0077CF;
+  --accent-muted: #1e6ba4;
+  --border: #b0c8e0;
+  --border-strong: #80a8d0;
+  --loading-accent: #D5204E;
+  --icon-default: #1e1e1e;
+}

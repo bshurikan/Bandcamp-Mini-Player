@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Smoothie (light): fruit smoothie pastels */
+
+:root {
+  --bg-main: #faf0f4;
+  --bg-raised: #ffffff;
+  --bg-hover: #f4e4ec;
+  --bg-pressed: #ecd8e0;
+  --bg-overlay: #fcf4f8;
+  --text-primary: #1e1e1e;
+  --text-secondary: #505050;
+  --text-disabled: #909090;
+  --accent: #c84a6a;
+  --accent-hover: #FF869E;
+  --accent-muted: #b83a5a;
+  --border: #e0c8d0;
+  --border-strong: #c8a0b0;
+  --loading-accent: #2FA4B1;
+  --icon-default: #1e1e1e;
+}

@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Noir (high-contrast black and cream) */
+
+:root {
+  --bg-main: #0d0d0d;
+  --bg-raised: #050505;
+  --bg-hover: #1a1a1a;
+  --bg-pressed: #2a2a2a;
+  --bg-overlay: #080808;
+  --text-primary: #f0f0e8;
+  --text-secondary: #a0a098;
+  --text-disabled: #606058;
+  --accent: #c0b8a8;
+  --accent-hover: #e0d8c8;
+  --accent-muted: #908878;
+  --border: #252525;
+  --border-strong: #353535;
+  --loading-accent: #a09888;
+  --icon-default: #f0f0e8;
+}

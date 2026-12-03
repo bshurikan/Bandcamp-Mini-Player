@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Sage (light): muted greens */
+
+:root {
+  --bg-main: #f0f4f0;
+  --bg-raised: #ffffff;
+  --bg-hover: #e4eae4;
+  --bg-pressed: #d8e0d8;
+  --bg-overlay: #f5f8f5;
+  --text-primary: #1e1e1e;
+  --text-secondary: #505050;
+  --text-disabled: #909090;
+  --accent: #4a6b5a;
+  --accent-hover: #6b9080;
+  --accent-muted: #3a5a4a;
+  --border: #c0d0c0;
+  --border-strong: #98b098;
+  --loading-accent: #7d9d7a;
+  --icon-default: #1e1e1e;
+}

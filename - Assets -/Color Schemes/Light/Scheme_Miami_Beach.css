@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Miami Beach (light): tropical beach */
+
+:root {
+  --bg-main: #e8f6fa;
+  --bg-raised: #ffffff;
+  --bg-hover: #d8ecf4;
+  --bg-pressed: #c8e0ec;
+  --bg-overlay: #f0fafc;
+  --text-primary: #1e1e1e;
+  --text-secondary: #505050;
+  --text-disabled: #909090;
+  --accent: #0096c7;
+  --accent-hover: #00b4d8;
+  --accent-muted: #0077b6;
+  --border: #a8d4e8;
+  --border-strong: #78b8d8;
+  --loading-accent: #0096c7;
+  --icon-default: #1e1e1e;
+}

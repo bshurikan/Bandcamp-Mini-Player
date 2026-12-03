@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Ethereal (light): soft pastels */
+
+:root {
+  --bg-main: #f5f0f8;
+  --bg-raised: #ffffff;
+  --bg-hover: #ebe0f4;
+  --bg-pressed: #e0d0ec;
+  --bg-overlay: #f8f4fc;
+  --text-primary: #1e1e1e;
+  --text-secondary: #505050;
+  --text-disabled: #909090;
+  --accent: #9333ea;
+  --accent-hover: #A855F7;
+  --accent-muted: #7c22c4;
+  --border: #d8c8e8;
+  --border-strong: #b8a0d0;
+  --loading-accent: #06B6D4;
+  --icon-default: #1e1e1e;
+}

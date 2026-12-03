@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Seaweed (deep teal and ocean green) */
+
+:root {
+  --bg-main: #0f1e1c;
+  --bg-raised: #081412;
+  --bg-hover: #1a302c;
+  --bg-pressed: #2a4842;
+  --bg-overlay: #0c1816;
+  --text-primary: #e0f0ec;
+  --text-secondary: #88c4b8;
+  --text-disabled: #5a9088;
+  --accent: #2d9d8a;
+  --accent-hover: #4ab8a8;
+  --accent-muted: #1a7a6a;
+  --border: #1a3530;
+  --border-strong: #2a4540;
+  --loading-accent: #38b8a8;
+  --icon-default: #e0f0ec;
+}

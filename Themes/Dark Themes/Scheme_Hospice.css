@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Hospice (calming purples and blues, from Bandcamp Downloader schemes) */
+
+:root {
+  --bg-main: #2a2844;
+  --bg-raised: #1a1830;
+  --bg-hover: #3d3858;
+  --bg-pressed: #4C689A;
+  --bg-overlay: #242238;
+  --text-primary: #e4e0f0;
+  --text-secondary: #a89ec4;
+  --text-disabled: #6a6288;
+  --accent: #798EB3;
+  --accent-hover: #9aa8c8;
+  --accent-muted: #4C689A;
+  --border: #3a3658;
+  --border-strong: #4a4670;
+  --loading-accent: #2C6348;
+  --icon-default: #e4e0f0;
+}

@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Paradigm (light): tech blues */
+
+:root {
+  --bg-main: #eef4fc;
+  --bg-raised: #ffffff;
+  --bg-hover: #dce8f8;
+  --bg-pressed: #c8dce8;
+  --bg-overlay: #f2f6fc;
+  --text-primary: #1e1e1e;
+  --text-secondary: #505050;
+  --text-disabled: #909090;
+  --accent: #2563EB;
+  --accent-hover: #3B82F6;
+  --accent-muted: #1E3A8A;
+  --border: #b8d0e8;
+  --border-strong: #88b0d8;
+  --loading-accent: #06B6D4;
+  --icon-default: #1e1e1e;
+}

@@ -1,0 +1,18 @@
+/* saved-from-url: https://stateazure.bandcamp.com/album/biomass-2 */
+:root {
+  --bg-main: #232043;
+  --bg-raised: #1a1a1a;
+  --bg-hover: #3a3a3a;
+  --bg-pressed: #4a4a4a;
+  --bg-overlay: #212121;
+  --text-primary: #dad8e1;
+  --text-secondary: #b0b0b0;
+  --text-disabled: #666666;
+  --accent: #ff8ad0;
+  --accent-hover: #ff8ad0;
+  --accent-muted: #3a7bc8;
+  --border: #3a3a3a;
+  --border-strong: #4a4a4a;
+  --loading-accent: #1da0c3;
+  --icon-default: #dad8e1;
+}

@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Massively (dark and dramatic with rich reds, from Bandcamp Downloader schemes) */
+
+:root {
+  --bg-main: #111827;
+  --bg-raised: #0a0e14;
+  --bg-hover: #1F2937;
+  --bg-pressed: #374151;
+  --bg-overlay: #0d1117;
+  --text-primary: #f0e8e8;
+  --text-secondary: #b0a0a0;
+  --text-disabled: #6B7280;
+  --accent: #DC2626;
+  --accent-hover: #ef4444;
+  --accent-muted: #991B1B;
+  --border: #374151;
+  --border-strong: #4B5563;
+  --loading-accent: #DC2626;
+  --icon-default: #f0e8e8;
+}

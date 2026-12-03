@@ -1,0 +1,226 @@
+THIRD-PARTY SOFTWARE NOTICES
+Beni's Bandcamp Player
+
+This application includes third-party software. Below is a summary of major
+components and their licenses. Full license texts for bundled components are
+included in the application's _internal folder where required by those licenses
+(e.g. Qt, NumPy, SciPy).
+
+================================================================================
+PySide6 / Qt 6 (including Qt WebEngine / Chromium)
+================================================================================
+Copyright (C) The Qt Company Ltd. and contributors.
+
+License:
+GNU Lesser General Public License (LGPL) version 3 (or later), and other
+licenses for Qt modules as stated in Qt’s official licensing documentation.
+
+PySide6 Python bindings:
+  Copyright (C) The Qt Company Ltd.
+  License: LGPL-3.0-or-later
+
+Qt WebEngine includes Chromium and related open-source components, which are
+subject to their respective licenses (including BSD, MIT, and other permissive
+licenses).
+
+Full license texts and required third-party notices for Qt, PySide6, and Qt
+WebEngine (including Chromium components) are included in the application's
+_internal folder as part of the official distribution.
+
+Corresponding source for LGPL-licensed Qt components used in this application
+is available from the Qt Company and PyPI. Build-specific version information
+for the Qt/PySide6 runtime used in official releases can be obtained via the
+project repository.
+
+================================================================================
+Python
+================================================================================
+Copyright (C) Python Software Foundation.
+License: Python Software Foundation License Agreement Version 2
+See https://docs.python.org/3/license.html
+
+Bundled as part of the PyInstaller runtime in official Windows builds.
+
+================================================================================
+NumPy
+================================================================================
+Included unmodified as part of the PyInstaller-bundled distribution.
+Copyright NumPy Developers.
+License: BSD-3-Clause (see _internal/numpy-*.dist-info/licenses/ in the install).
+
+================================================================================
+SciPy
+================================================================================
+Included unmodified as part of the PyInstaller-bundled distribution.
+Copyright SciPy Developers.
+License: BSD-3-Clause (see _internal/scipy-*.dist-info/ in the install).
+
+================================================================================
+Requests
+================================================================================
+Copyright Kenneth Reitz and contributors (see _internal/requests-*.dist-info/ in the install).
+License: Apache License 2.0.
+
+================================================================================
+QtAwesome (Font Awesome icons in the UI)
+================================================================================
+qtawesome: MIT License.
+Font Awesome Free icons: Icons — CC BY 4.0; Fonts — SIL OFL 1.1; Code — MIT.
+See https://fontawesome.com/license/free and https://github.com/spyder-ide/qtawesome
+
+================================================================================
+PyInstaller bootloader / bundled runtime
+================================================================================
+PyInstaller: PyInstaller bootloader is used under GPL-2.0-or-later with a bundling exception. This does not affect the license of Beni’s Bandcamp Player itself.
+See https://pyinstaller.org/
+
+================================================================================
+Other components
+================================================================================
+Additional Python packages may be present in _internal (e.g. setuptools, certifi,
+urllib3, charset-normalizer, idna, etc.). Each package's LICENSE or METADATA in
+_internal identifies its license.
+
+certifi (Mozilla CA certificate bundle) — included transitively via the requests library and not used directly by this application. See _internal/certifi-*.dist-info/ for its license and Mozilla's CA bundle notice.
+
+Chromium / WebEngine: third-party notices are under Qt WebEngine resources in the
+install tree.
+
+================================================================================
+AutoHotkey / Global Hotkeys (Optional)
+================================================================================
+The Software includes optional global hotkey functionality via a bundled
+helper executable (bandcamp_player_hotkeys.exe).
+
+This helper is a packaged AutoHotkey v2 script compiled into a standalone
+executable. It is fully self-contained and does not require AutoHotkey to be
+installed.
+
+When enabled, the Software launches this helper to provide system-wide keyboard
+shortcuts for controlling playback outside the main application window.
+
+The main application’s built-in keyboard shortcuts do not require AutoHotkey
+and function independently.
+
+For advanced users, the original AutoHotkey v2 script (.ahk) is included as a
+separate file for reference, customization, or integration into personal
+workflows. This script is not executed by the Software and does not require the
+global hotkeys option to be enabled. It does, however, require AutoHotkey v2 to be installed in order to run the script.
+
+AutoHotkey is an external third-party tool and is licensed separately; see:
+https://www.autohotkey.com/
+
+================================================================================
+Image Viewer — GPU shader effects (optional)
+================================================================================
+Optional Image Viewer visual presets use offscreen OpenGL rendering via PySide6
+QtOpenGL (covered under PySide6 / Qt licenses described above).
+
+Shader source files are located in:
+modules/shaders/
+
+These include GLSL fragment shaders originally written by third parties and/or
+adapted from public shader repositories including Shadertoy (https://www.shadertoy.com)
+and the Ghostty shader collection (https://github.com/0xhckr/ghostty-shaders).
+
+Each shader may be subject to a different license. Attribution is shown in-app
+in the Image Viewer effects menu tooltips where applicable.
+
+License notice (important)
+
+Shaders sourced from Shadertoy are provided by individual authors. Licensing is
+defined per shader. Where no explicit license is included in the shader source,
+users should assume the default Shadertoy terms and/or all-rights-reserved status
+until verified.
+
+Many shaders are licensed under Creative Commons (e.g. CC BY, CC BY-NC-SA),
+but licensing varies per author and must be verified individually for reuse or
+redistribution.
+
+See:
+https://www.shadertoy.com/terms
+
+Non-commercial shaders (CC BY-NC-SA or similar)
+
+The following shaders are included and may be subject to NonCommercial
+restrictions. These may not be used in commercial contexts without permission
+from the original authors.
+
+rain — Martijn Steinrucken (BigWings)
+https://www.shadertoy.com/view/ltffzl
+CC BY-NC-SA 3.0 (as specified in source)
+
+spores — Andrew Baldwin
+https://www.shadertoy.com/view/ldsGDn
+CC BY-NC-SA 3.0
+
+gt_fireworks — Martijn Steinrucken (BigWings)
+CC BY-NC-SA 3.0
+
+gt_drunkard — moni-dz (Ghostty adaptation)
+CC BY-NC-SA 4.0 (as specified)
+
+st_snow — Emil
+https://www.shadertoy.com/view/Mdt3Df
+CC BY-NC-SA 3.0 (default Shadertoy license as stated in source)
+
+st_sparks_drift — sjeiti
+https://www.shadertoy.com/view/MlKSWm
+CC BY-NC-SA 3.0
+
+st_clouds — Jeff "drift" Symons
+https://www.shadertoy.com/view/4tdSWr
+CC BY-NC-SA 3.0
+
+st_confetti — https://www.shadertoy.com/view/ltjGzW
+CC BY-NC-SA 3.0
+
+st_fireflies — https://www.shadertoy.com/view/DsGGWD
+CC BY-NC-SA 3.0
+
+gt_rockets — https://www.shadertoy.com/view/4dBGRw
+CC BY-NC-SA 3.0
+
+Commercial-use permitted (as stated by authors)
+
+nebula — Pablo Román Andrioli
+https://www.shadertoy.com/view/MdX3Rr
+MIT License
+
+gt_vhs — Alex Brinsmead
+MIT License
+
+st_sparks — Jan Mróz
+https://www.shadertoy.com/view/wl2Gzc
+CC BY 3.0
+
+st_raindrops — Zavie
+https://www.shadertoy.com/view/ldfyzl
+CC BY 3.0
+
+Third-party shader sources
+
+Some shaders are adapted from the Ghostty shader collection:
+https://github.com/0xhckr/ghostty-shaders
+
+These shaders may originate from multiple authors with different licenses.
+Individual shader headers should be consulted for exact licensing terms.
+
+Notes
+
+This software is provided free of charge. Inclusion of NonCommercial shaders
+does not imply commercial licensing. Redistribution or commercial use of the
+software or included shader assets must comply with each shader’s original
+license.
+
+================================================================================
+Bandcamp
+================================================================================
+Bandcamp is a third-party service. This application is not affiliated with or
+endorsed by Bandcamp. Bandcamp content and trademarks belong to their respective
+owners. Use of Bandcamp through this app is subject to Bandcamp's terms.
+
+================================================================================
+Questions
+================================================================================
+https://github.com/bshurikan/Beni-BandcampPlayer

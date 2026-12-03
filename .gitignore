@@ -1,0 +1,81 @@
+# Bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Local editor / OS
+.idea/
+.vscode/
+*.swp
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+.cursor/
+.cursorignore
+
+# Build / packaging artifacts
+build/
+dist/
+*.spec.bak
+installer/Output/
+installer/*.exe
+*.exe
+!tools/bin/.gitkeep
+python-*.exe
+
+# Runtime / user data (never publish)
+settings.json
+settings.json.bak*
+settings.json.tmp
+*.sqlite
+*.sqlite-*
+*conflicted*
+results.sqlite*
+bandcamp_session.json
+bandcamp_session*.json
+fan_account_state.json
+album_theme_cache.json
+tralbum_ids_cache.json
+.facet_index_all_lists.json
+.library_index_cache.json
+_following_feed_digest_cache.json
+update_status.json
+update_download_flag.json
+launcher_settings.json
+Logs/
+Playlists/
+thumbnails/
+cover_art/
+artist_thumbs/
+artist_bio/
+webengine_storage/
+Backups/
+_internal/
+- images -/
+
+# Scratch / local-only trees
+~modules/
+~bandcamp_pl_gui.py
+modules - */
+-- */
+- Cursor *
+*.lnk
+NUL
+_tmp_*.py
+
+# Secrets
+.env
+.env.*
+*.pem
+credentials*.json

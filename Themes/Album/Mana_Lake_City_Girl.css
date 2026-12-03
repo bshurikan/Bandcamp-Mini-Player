@@ -1,0 +1,18 @@
+/* saved-from-url: https://city-girl.bandcamp.com/album/mana-lake */
+:root {
+  --bg-main: #15373f;
+  --bg-raised: #1a1a1a;
+  --bg-hover: #3a3a3a;
+  --bg-pressed: #4a4a4a;
+  --bg-overlay: #212121;
+  --text-primary: #6dc1ca;
+  --text-secondary: #b0b0b0;
+  --text-disabled: #666666;
+  --accent: #27e6e6;
+  --accent-hover: #27e6e6;
+  --accent-muted: #3a7bc8;
+  --border: #3a3a3a;
+  --border-strong: #4a4a4a;
+  --loading-accent: #1da0c3;
+  --icon-default: #6dc1ca;
+}

@@ -1,0 +1,67 @@
+Can we hard-cap the number of timers?
+Not really, at the framework level.
+
+Qt / Windows don’t expose a “global timer budget” youacan set like “never allocate more than N QTimers.” Each QTimer is just another Windows timer handle under the hood; if you create too many, you hit the OS limit and get the error you saw.
+
+What we can do is design so that, in normal use, you simply never get anywhere near that limit.
+
+Patterns that effectively govern timer count
+Reuse instead of create-new
+
+Already done in a lot of places (e.g. startup scheduler, idle palette prefill was using one recurring timer before we disabled it).
+Keep pushing toward: one long-lived QTimer per responsibility (e.g. one for “playlist detach save debounce”, one for “play-limit poll”, etc.), never “new QTimer for each action.”
+Prefer QTimer.singleShot for rare things
+
+For actions that only fire a handful of times (e.g. post-resize layout fixes), QTimer.singleShot is good but can still storm if called too often.
+Where we see sequences of singleShot(50), singleShot(100), singleShot(150), etc., we can often replace with:
+One reusable timer
+Or a small state machine that runs on one timer tick.
+Debounce and coalesce
+
+For resize/move handlers (detached playlist, nano, main window), always:
+Stop existing timer, then restart once (500 ms), not multiple overlapping timers.
+You’re already doing this in a few places; we can extend that pattern to others.
+Lazy start, eager stop
+
+Only start timers when the feature is actually in use:
+We already do this for things like the play-limit polling (starts after first load).
+Same idea can be enforced for any remaining background timers: fan login redirect, fan sync, etc.
+Stop them aggressively when:
+Window is hidden/minimized
+Mode changes where that timer isn’t needed (e.g. regular vs nano).
+Avoid “per-window” duplicated timers where possible
+
+Detached playlist, nano playlist, fan runner, etc.:
+Where two windows are really part of the same logical behavior, share a single timer in PlayerWindow and just route its effect to whichever window is alive.
+This prevents a “multiplied” timer load if multiple windows happen to be open.
+Concrete opportunities for further stabilization (in this app)
+If you want to keep hardening things, these are good next passes:
+
+Audit all remaining recurring timers
+
+In player_window.py, search for QTimer( and:
+Confirm each recurring timer:
+Is reused (not recreated often)
+Has a sane interval (no ultra-tight 10–16 ms loops)
+Is stopped when not needed (minimized, window hidden, nano-only, etc.).
+Fan-related timers
+
+_fan_runner_sync_timer and _fan_login_redirect_timer are good candidates to:
+Only start after first successful page load.
+Stop when the fan UI isn’t visible or when the app is idle.
+Detached playlist + nano timers
+
+Ensure snapping / resize / position-save timers:
+Use a single debounced timer per concern.
+Don’t create extra instances per mode/window if a shared one will do.
+Guard “repeated singleShot patterns”
+
+In _reattach_playlist and similar code where we call QTimer.singleShot with multiple offsets (50, 100, 150, 200, …), we can:
+Replace with one timer that runs a small “try again” loop.
+Or shorten the chain (fewer callbacks) once you’re confident about layout settling behavior.
+Mode- and state-aware disabling
+
+Example: If user stays in nano-only or micro most of the time:
+Don’t keep regular-mode-only timers running.
+Similarly, if playlist is detached, skip timers that only apply to the attached container.
+If you’d like, I can do a focused pass on all remaining QTimer usages and propose (or implement) a concrete “timer budget” refactor: one table of “allowed timers,” one per responsibility, with lazy init and strict reuse.

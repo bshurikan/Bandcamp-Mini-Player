@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Sage (muted greens and stone) */
+
+:root {
+  --bg-main: #1e2520;
+  --bg-raised: #141a16;
+  --bg-hover: #2a352e;
+  --bg-pressed: #3d4a42;
+  --bg-overlay: #1a201c;
+  --text-primary: #e0e8e0;
+  --text-secondary: #98a898;
+  --text-disabled: #5a6a5a;
+  --accent: #6b9080;
+  --accent-hover: #8fb39a;
+  --accent-muted: #4a6b5a;
+  --border: #2a3a30;
+  --border-strong: #3a4a40;
+  --loading-accent: #7d9d7a;
+  --icon-default: #e0e8e0;
+}

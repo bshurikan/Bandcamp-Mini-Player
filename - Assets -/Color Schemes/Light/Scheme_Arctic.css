@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Arctic (light): clean ice and pale blue */
+
+:root {
+  --bg-main: #f0f6fa;
+  --bg-raised: #ffffff;
+  --bg-hover: #e4ecf6;
+  --bg-pressed: #d8e0f0;
+  --bg-overlay: #f5fafc;
+  --text-primary: #1e1e1e;
+  --text-secondary: #505050;
+  --text-disabled: #909090;
+  --accent: #4080b0;
+  --accent-hover: #58a0d0;
+  --accent-muted: #306090;
+  --border: #c0d4e8;
+  --border-strong: #90b4d8;
+  --loading-accent: #68b0e0;
+  --icon-default: #1e1e1e;
+}

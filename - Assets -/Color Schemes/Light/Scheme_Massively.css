@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Massively (light): red accents on light */
+
+:root {
+  --bg-main: #faf8f8;
+  --bg-raised: #ffffff;
+  --bg-hover: #f0e8e8;
+  --bg-pressed: #e8e0e0;
+  --bg-overlay: #fcfafa;
+  --text-primary: #1e1e1e;
+  --text-secondary: #505050;
+  --text-disabled: #909090;
+  --accent: #b91c1c;
+  --accent-hover: #DC2626;
+  --accent-muted: #991B1B;
+  --border: #d8d0d0;
+  --border-strong: #b0a8a8;
+  --loading-accent: #DC2626;
+  --icon-default: #1e1e1e;
+}

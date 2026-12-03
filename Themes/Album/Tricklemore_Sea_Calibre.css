@@ -1,0 +1,18 @@
+/* saved-from-url: https://calibre.bandcamp.com/album/tricklemore-sea */
+:root {
+  --bg-main: #FFFFFF;
+  --bg-raised: #1a1a1a;
+  --bg-hover: #3a3a3a;
+  --bg-pressed: #4a4a4a;
+  --bg-overlay: #212121;
+  --text-primary: #254134;
+  --text-secondary: #505050;
+  --text-disabled: #666666;
+  --accent: #254134;
+  --accent-hover: #254134;
+  --accent-muted: #3a7bc8;
+  --border: #3a3a3a;
+  --border-strong: #4a4a4a;
+  --loading-accent: #1da0c3;
+  --icon-default: #254134;
+}

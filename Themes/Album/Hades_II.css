@@ -1,0 +1,18 @@
+/* saved-from-url: https://supergiantgames.bandcamp.com/album/hades-ii-original-soundtrack */
+:root {
+  --bg-main: #112933;
+  --bg-raised: #1a1a1a;
+  --bg-hover: #3a3a3a;
+  --bg-pressed: #4a4a4a;
+  --bg-overlay: #212121;
+  --text-primary: #82dbe6;
+  --text-secondary: #b0b0b0;
+  --text-disabled: #666666;
+  --accent: #71db90;
+  --accent-hover: #71db90;
+  --accent-muted: #3a7bc8;
+  --border: #3a3a3a;
+  --border-strong: #4a4a4a;
+  --loading-accent: #1da0c3;
+  --icon-default: #82dbe6;
+}

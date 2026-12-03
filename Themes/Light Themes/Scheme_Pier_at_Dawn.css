@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Pier at Dawn (light): soft morning */
+
+:root {
+  --bg-main: #eef4f6;
+  --bg-raised: #ffffff;
+  --bg-hover: #dce8ec;
+  --bg-pressed: #c8dce4;
+  --bg-overlay: #f2f8fa;
+  --text-primary: #1e1e1e;
+  --text-secondary: #505050;
+  --text-disabled: #909090;
+  --accent: #207D9D;
+  --accent-hover: #56AFCD;
+  --accent-muted: #3195B6;
+  --border: #b8d0dc;
+  --border-strong: #88b0c4;
+  --loading-accent: #3195B6;
+  --icon-default: #1e1e1e;
+}

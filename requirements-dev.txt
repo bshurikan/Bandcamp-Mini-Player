@@ -1,0 +1,2 @@
+# Dev / CI only — not required to run the player
+pytest>=8.0.0

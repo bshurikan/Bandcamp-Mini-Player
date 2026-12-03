@@ -1,0 +1,18 @@
+/* saved-from-url: https://touched.bandcamp.com/album/sorry-i-didnt-realize */
+:root {
+  --bg-main: #c6a585;
+  --bg-raised: #1a1a1a;
+  --bg-hover: #3a3a3a;
+  --bg-pressed: #4a4a4a;
+  --bg-overlay: #212121;
+  --text-primary: #1c0c06;
+  --text-secondary: #b0b0b0;
+  --text-disabled: #666666;
+  --accent: #9c4023;
+  --accent-hover: #9c4023;
+  --accent-muted: #3a7bc8;
+  --border: #3a3a3a;
+  --border-strong: #4a4a4a;
+  --loading-accent: #1da0c3;
+  --icon-default: #1c0c06;
+}

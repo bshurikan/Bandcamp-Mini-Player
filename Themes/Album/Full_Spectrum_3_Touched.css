@@ -1,0 +1,18 @@
+/* saved-from-url: https://touched.bandcamp.com/album/full-spectrum-3 */
+:root {
+  --bg-main: #4d5b5a;
+  --bg-raised: #1a1a1a;
+  --bg-hover: #3a3a3a;
+  --bg-pressed: #4a4a4a;
+  --bg-overlay: #212121;
+  --text-primary: #dfe8e9;
+  --text-secondary: #b0b0b0;
+  --text-disabled: #666666;
+  --accent: #eae71e;
+  --accent-hover: #eae71e;
+  --accent-muted: #3a7bc8;
+  --border: #3a3a3a;
+  --border-strong: #4a4a4a;
+  --loading-accent: #1da0c3;
+  --icon-default: #dfe8e9;
+}

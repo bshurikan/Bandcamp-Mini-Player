@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Coral (warm coral and sand) */
+
+:root {
+  --bg-main: #2a201c;
+  --bg-raised: #1a1410;
+  --bg-hover: #3d3028;
+  --bg-pressed: #5a4840;
+  --bg-overlay: #241c18;
+  --text-primary: #f4e8e4;
+  --text-secondary: #d0a898;
+  --text-disabled: #7a6a60;
+  --accent: #e07a6a;
+  --accent-hover: #f4a090;
+  --accent-muted: #b85a4a;
+  --border: #4a3830;
+  --border-strong: #5a4840;
+  --loading-accent: #c97b6a;
+  --icon-default: #f4e8e4;
+}

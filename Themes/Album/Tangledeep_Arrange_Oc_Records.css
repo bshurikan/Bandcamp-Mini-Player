@@ -1,0 +1,18 @@
+/* saved-from-url: https://ocrecords.bandcamp.com/album/tangledeep-arrange */
+:root {
+  --bg-main: #022e32;
+  --bg-raised: #1a1a1a;
+  --bg-hover: #3a3a3a;
+  --bg-pressed: #4a4a4a;
+  --bg-overlay: #212121;
+  --text-primary: #60f6c5;
+  --text-secondary: #b0b0b0;
+  --text-disabled: #666666;
+  --accent: #f89e04;
+  --accent-hover: #f89e04;
+  --accent-muted: #3a7bc8;
+  --border: #3a3a3a;
+  --border-strong: #4a4a4a;
+  --loading-accent: #1da0c3;
+  --icon-default: #60f6c5;
+}

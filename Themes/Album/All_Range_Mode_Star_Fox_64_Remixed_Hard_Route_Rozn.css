@@ -1,0 +1,18 @@
+/* saved-from-url: https://rozn.bandcamp.com/album/all-range-mode-star-fox-64-remixed-hard-route */
+:root {
+  --bg-main: #0f1b47;
+  --bg-raised: #1a1a1a;
+  --bg-hover: #3a3a3a;
+  --bg-pressed: #4a4a4a;
+  --bg-overlay: #212121;
+  --text-primary: #d5dee4;
+  --text-secondary: #b0b0b0;
+  --text-disabled: #666666;
+  --accent: #a36deb;
+  --accent-hover: #a36deb;
+  --accent-muted: #3a7bc8;
+  --border: #3a3a3a;
+  --border-strong: #4a4a4a;
+  --loading-accent: #1da0c3;
+  --icon-default: #d5dee4;
+}

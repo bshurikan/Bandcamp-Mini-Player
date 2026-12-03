@@ -1,0 +1,79 @@
+BANDCAMP MINI PLAYER — LICENSE & TERMS NOTICE
+Version 4.2 — Last updated: December 3, 2026
+
+Formerly known as Beni's Bandcamp Player.
+
+--------------------------------------------------------------------------------
+1. OPEN SOURCE LICENSE (MIT)
+
+Bandcamp Mini Player source code is released under the MIT License.
+See the LICENSE file in the application / repository root for the full text.
+
+Copyright (c) 2025-2026 bshurikan
+
+You may use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, subject to the MIT License conditions (including
+retaining the copyright notice and permission notice).
+
+Official source and releases:
+https://github.com/bshurikan/Bandcamp-Mini-Player
+
+(The previous repository name Beni-BandcampPlayer redirects here.)
+
+--------------------------------------------------------------------------------
+2. BANDCAMP — NOT AFFILIATED
+
+This Software embeds a web browser / HTTP client to access Bandcamp. The
+Licensor is not Bandcamp, is not affiliated with Bandcamp, and does not provide
+music, hosting, or licensing of sound recordings.
+
+You are solely responsible for complying with Bandcamp's terms of use, purchase
+rules, and applicable copyright law when streaming, previewing, or buying music.
+
+Licensor is not responsible for changes to Bandcamp's website, APIs, playback,
+or availability.
+
+Bandcamp is a trademark of its respective owner(s). This Software is an
+independent third-party application and is not endorsed by, sponsored by, or
+affiliated with Bandcamp.
+
+--------------------------------------------------------------------------------
+3. DISCLAIMER OF WARRANTIES
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. SEE THE MIT LICENSE.
+
+--------------------------------------------------------------------------------
+4. PRIVACY (LOCAL DATA)
+
+The Software does not intentionally collect, transmit, store, or share personal
+information with the Licensor.
+
+Cookies, session files, cached content, playlists, and settings may be stored
+locally on your device for normal operation (including staying signed in to
+Bandcamp). That data is not sent to the Licensor unless you voluntarily share
+diagnostics.
+
+--------------------------------------------------------------------------------
+5. DONATIONS
+
+Optional donations (e.g. via Ko-fi) support development. Donations are
+voluntary and do not purchase special rights beyond the MIT License unless
+separately agreed in writing.
+
+https://ko-fi.com/bshurikan
+
+--------------------------------------------------------------------------------
+6. THIRD-PARTY COMPONENTS
+
+See THIRD_PARTY_NOTICES.txt for licenses of bundled third-party libraries.
+
+--------------------------------------------------------------------------------
+7. CONTACT
+
+Issues and official downloads:
+https://github.com/bshurikan/Bandcamp-Mini-Player
+
+By using the Software you acknowledge that you have read this notice and the
+MIT LICENSE.

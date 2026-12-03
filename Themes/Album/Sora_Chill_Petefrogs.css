@@ -1,0 +1,18 @@
+/* saved-from-url: https://petefrogs.bandcamp.com/album/sora-chill */
+:root {
+  --bg-main: #222127;
+  --bg-raised: #1a1a1a;
+  --bg-hover: #3a3a3a;
+  --bg-pressed: #4a4a4a;
+  --bg-overlay: #212121;
+  --text-primary: #71c1f2;
+  --text-secondary: #b0b0b0;
+  --text-disabled: #666666;
+  --accent: #e2bd1c;
+  --accent-hover: #e2bd1c;
+  --accent-muted: #3a7bc8;
+  --border: #3a3a3a;
+  --border-strong: #4a4a4a;
+  --loading-accent: #1da0c3;
+  --icon-default: #71c1f2;
+}

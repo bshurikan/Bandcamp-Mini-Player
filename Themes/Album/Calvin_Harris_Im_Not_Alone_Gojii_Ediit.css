@@ -1,0 +1,18 @@
+/* saved-from-url: https://gojii.bandcamp.com/track/calvin-harris-im-not-alone-gojii-ediit */
+:root {
+  --bg-main: #1e2d3f;
+  --bg-raised: #1a1a1a;
+  --bg-hover: #3a3a3a;
+  --bg-pressed: #4a4a4a;
+  --bg-overlay: #212121;
+  --text-primary: #ffb67b;
+  --text-secondary: #b0b0b0;
+  --text-disabled: #666666;
+  --accent: #ff5a8c;
+  --accent-hover: #ff5a8c;
+  --accent-muted: #3a7bc8;
+  --border: #3a3a3a;
+  --border-strong: #4a4a4a;
+  --loading-accent: #1da0c3;
+  --icon-default: #ffb67b;
+}

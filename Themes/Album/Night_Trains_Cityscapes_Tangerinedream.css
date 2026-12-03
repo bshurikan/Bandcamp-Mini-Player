@@ -1,0 +1,18 @@
+/* saved-from-url: https://tangerinedream.bandcamp.com/album/night-trains-cityscapes */
+:root {
+  --bg-main: #272624;
+  --bg-raised: #1a1a1a;
+  --bg-hover: #3a3a3a;
+  --bg-pressed: #4a4a4a;
+  --bg-overlay: #212121;
+  --text-primary: #b7c5b6;
+  --text-secondary: #b0b0b0;
+  --text-disabled: #666666;
+  --accent: #dfb17c;
+  --accent-hover: #dfb17c;
+  --accent-muted: #3a7bc8;
+  --border: #3a3a3a;
+  --border-strong: #4a4a4a;
+  --loading-accent: #1da0c3;
+  --icon-default: #b7c5b6;
+}

@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Sunset / Rainbowz (light): vibrant warm */
+
+:root {
+  --bg-main: #faf0ec;
+  --bg-raised: #ffffff;
+  --bg-hover: #f4e4dc;
+  --bg-pressed: #ecd8cc;
+  --bg-overlay: #fcf4f0;
+  --text-primary: #1e1e1e;
+  --text-secondary: #505050;
+  --text-disabled: #909090;
+  --accent: #b82a78;
+  --accent-hover: #CF3A91;
+  --accent-muted: #d88b21;
+  --border: #e0c8c0;
+  --border-strong: #c8a098;
+  --loading-accent: #38B1C7;
+  --icon-default: #1e1e1e;
+}

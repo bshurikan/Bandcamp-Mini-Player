@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Monochrome (blacks, whites, grays, from Bandcamp Downloader schemes) */
+
+:root {
+  --bg-main: #1A1A1A;
+  --bg-raised: #0d0d0d;
+  --bg-hover: #2C2C2C;
+  --bg-pressed: #4A4A4A;
+  --bg-overlay: #141414;
+  --text-primary: #e8e8e8;
+  --text-secondary: #B0B0B0;
+  --text-disabled: #666666;
+  --accent: #808080;
+  --accent-hover: #B0B0B0;
+  --accent-muted: #585858;
+  --border: #3a3a3a;
+  --border-strong: #4a4a4a;
+  --loading-accent: #6a6a6a;
+  --icon-default: #e8e8e8;
+}

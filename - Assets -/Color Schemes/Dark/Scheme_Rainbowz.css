@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* Bandcamp Player - Sunset / Rainbowz (vibrant sunset - oranges, pinks, warm tones, from Bandcamp Downloader schemes) */
+
+:root {
+  --bg-main: #2a1820;
+  --bg-raised: #1a0f14;
+  --bg-hover: #4a2838;
+  --bg-pressed: #752791;
+  --bg-overlay: #24161c;
+  --text-primary: #f8ece8;
+  --text-secondary: #d8a8b0;
+  --text-disabled: #7a5a60;
+  --accent: #CF3A91;
+  --accent-hover: #F59A32;
+  --accent-muted: #D88B21;
+  --border: #4a3040;
+  --border-strong: #5a4050;
+  --loading-accent: #38B1C7;
+  --icon-default: #f8ece8;
+}
