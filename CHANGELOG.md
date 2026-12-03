@@ -7,50 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [4.2.1] - 2026-12-03
 
-Post-4.2.0 follow-ups: Client Challenge hardening for native HTTP, Following feed dig + digest popup, playlist nest fixes, open-source / **Bandcamp Mini Player** rebrand.
+Post-4.2.0 follow-up release: **Following Digest**, a large **album-nav / theme / idle performance** pass, **Client Challenge** hardening for native HTTP, playlist nest / Digest Preview polish, soft-fill house chrome, and open-source / **Bandcamp Mini Player** rebrand.
 
 ### Added
 - **Open source (MIT)**: `LICENSE`, rewritten README / `EULA.txt` (Bandcamp disclaimer retained), `.gitignore` for user data and build artifacts. Source tree on GitHub (`Bandcamp-Mini-Player`; former `Beni-BandcampPlayer` redirects). Public tree trimmed (session docs, design working folders, local debug helpers kept local-only).
 - **AppData migration** on startup: copies `%APPDATA%` / `%LOCALAPPDATA%\Bandcamp Tools\Beni's Bandcamp Player` → `...\Bandcamp Mini Player` (session, fan state, auth backups, cache) without deleting the legacy folders.
 - **New from Following**: create/refresh a dig playlist from your Bandcamp following feed (new albums & tracks from artists and labels you follow) — no Interesting marks; list stays refreshable.
 - **Following Digest**: modeless themed popup (account menu → Following Digest…) with cover art, Play / Add / Wishlist per release, Refresh, and Open Dig Playlist. Optional startup via Settings → General **or** account-menu **Show Digest on Startup**. Short-lived feed cache.
+- Digest **Preview**: compact mini tracklist under the release art (row grows to fit — no inner scrollbar) plus a temporary **Previewing** section in the playlist (header, unnumbered album, divider above the real queue, nested tracks). Switching Preview moves the section; Add / close Digest clears it. Circulating accent-gradient border on Preview / Add + Play starts on mouse-down so the action feels live before load work. Mini tracklist selection follows the real now-playing/showcase track.
 - Settings → General → **Open Application Folder** (opens the install / app root in Explorer).
 - Playlist ⋮ menu **Sort Album List**: by Artist, Album title, or Date (newest/oldest) — one-shot, undoable (same as Reverse).
 - Playlist ⋮ menu **Show Playing Album Tracks in List** (on by default): nest the now-playing album’s tracks under that row on the Albums tab (regular, nano, and image-viewer playlists). Click the album row to expand/collapse; double-click still loads the album.
 
+### Performance
+Album navigation, Digest Preview, and idle/startup work got a focused pass after 4.2.0 — less theme QSS thrash, fewer GIL-heavy rebuilds during loads, and leaner idle when playlist search is off.
+
+- **Two-phase album theme**: chrome + visible player apply mid-load; playlist list/menu QSS flushes after autoplay (~80ms) and no-ops when the palette was already applied — avoids half-themed chrome and the old ~300ms full flush stall. Startup keeps the full theme path (no Preview fast-path early overlay).
+- **QSS coalesce (Phases A–C)**: drop duplicate overlay / regular-mode light polish after chrome; skip player re-touch on flush when mid-load already applied the same palette; theme only the visible player surface (nano / micro / regular). Transport + playlist title bar use one parent stylesheet root each. Shared `set_stylesheet_if_changed` skips unchanged sheets.
+- **Cover-wait / late palette**: URL compare uses the same normalizer as navigation keys (disk art releases immediately instead of ~2.5s fallback); truncated playlist slugs still match full Bandcamp paths; late `cover_ready` uses two-phase chrome+player + deferred playlist flush instead of a full `apply_theme`.
+- **Facet / LibraryIndex**: facet prewarm defers while a URL is loading / just after load; all-lists facet rebuild is suppressed while Following Digest is open (resumes on close); menu/playlist-container skip unchanged QSS.
+- **Search-off idle trim** (`PLAYLIST_SEARCH_ENABLED` off): skip search-facet warm/prewarm/disk flush and enrich-gate startup; do not auto-start enrich helper / Job B or results store; skip search-field piggyback writes and LibraryIndex-dropping search-cache invalidates; slim `LibraryIndex` builds (no search corpus / `search_missing` scan). In-process session thumbs still hydrate; Load Album List counts still work.
+- **Digest Preview load path**: expand + paint-flush the mini tracklist first, then `load_url` on the next tick (bypasses nav cooldown queue); track fetch shares the player’s release-metadata memo; freeze Digest paint during mid-load/flush/theme QSS; defer Preview playlist-sidebar mirroring until load settles; cached-cover Previews skip the 2.5s cover-wait; Following Digest keeps the palette from when it opened (no live re-theme racing Preview loads).
+- **Native idle / IV**: idle-complete no longer waits on a ghost Chromium “still loading” page; IV shader GL probe yields while a URL load is in flight (was landing on Preview clicks ~12s after startup).
+- **Off-process spinner**: stays glued while dragging (main / Digest / Settings) via Win32 `SetWindowPos` on the child HWND (same idea as IV canvas) instead of locking the window or lagging over stdin IPC. Digest prefers the silky shared spinner over the blank well, with in-process fallback until the child is live.
+- **Startup Digest**: waits until main-player autoplay has committed (and the play-button spinner is clear) before opening, so chrome doesn’t get stuck mid-startup.
+
 ### Changed
 - **Rebrand:** user-facing name is **Bandcamp Mini Player** (window titles, About, tray, dialogs, helper process title). Packaged `.exe` / install folder / AppUserModelID keep the previous names this release so upgrades stay seamless. Memorial note for Beni kept in the README.
 - Update-check / Help links target `github.com/bshurikan/Bandcamp-Mini-Player`.
-- Off-process loading spinner stays glued while dragging (main / Digest / Settings): host moves the child HWND with Win32 `SetWindowPos` (same idea as IV canvas), instead of locking the window or lagging over stdin IPC.
-- Nano player minimum width raised to **580px** so window controls aren’t clipped.
-- Digest cover thumbnails sized to fill the row (~96px).
-- Digest status shows **As of …** (fetch time). Manual open reuses cache for ~1h then refreshes quietly; startup popup may reuse up to ~3h. **Refresh** always fetches.
-- Digest **Preview** expands a compact mini tracklist under the release art (width up to the action buttons; row grows to fit — no inner scrollbar) and mirrors that album in the playlist as a temporary **Previewing** section (header label, unnumbered album, search-style divider with padding above the real queue; nested tracks under it). Switching Preview moves the section; Add / close digest clears it.
-- Digest mini tracklists forward mouse-wheel to the digest page (the expanded well no longer scrolls on its own).
-- Startup Following Digest waits until main-player autoplay has committed (and the play-button spinner is clear) before opening, so chrome doesn’t get stuck mid-startup.
-- Preview / album URL loads theme chrome + the visible player + playlist header immediately; only playlist list/menu QSS is deferred until after autoplay (avoids half-themed player/header + ~300ms flush stall). Startup keeps the full theme path and normal cover/fade hide (no Preview fast-path early overlay).
-- Digest Preview starts `load_url` before playlist UI work; native idle-complete no longer waits on a ghost Chromium “still loading” page.
-- Cached-cover Preview paths skip the 2.5s cover-wait; deferred playlist theme flush is ~80ms after autoplay and no-ops when the palette was already fully applied.
-- IV shader GL probe yields while a URL load is in flight (was landing on Preview clicks ~12s after startup).
-- Following Digest keeps the palette from when it opened (no live re-theme on album changes — that was racing Preview loads).
+- Nano player minimum width raised to **580px** so window controls aren’t clipped; nano track title button caps width to the window and uses soft-fill overlays so selection/hover no longer bleeds past the right edge.
+- Digest cover thumbnails sized to fill the row (~96px); status shows **As of …** (fetch time). Manual open reuses cache for ~1h then refreshes quietly; startup popup may reuse up to ~3h. **Refresh** always fetches.
+- Digest mini tracklists forward mouse-wheel to the digest page; loading spinner chrome is vertically centered and locked to the first stable geometry (no mid-load vertical jump).
 - Digest Preview section is mirrored on nano and image-viewer playlists (including after those sidebars are created/reloaded); nested tracks hydrate from sibling/player/prefetch so nano/IV don’t stick on Loading….
 - Preview→queue divider spacing matches the gap under the “Previewing” header.
-- Digest loading spinner chrome is vertically centered in the blank well and stays locked to the first stable geometry (no mid-load vertical jump). Prefer the silky off-process spinner over the well (same host as Settings/URL loads), with in-process animation as fallback until the child is live.
-- Album-theme QSS mid-load/flush: drop duplicate overlay/regular_mode light polish after chrome; skip player re-touch on flush when mid-load already applied the same palette; theme only the visible player surface (nano / micro / regular). Transport + playlist title bar use one parent stylesheet root each (fewer leaf `setStyleSheet` polishes). Shared `set_stylesheet_if_changed` helper for overlay buttons.
-- Album nav hitches: cover-wait URL compare uses the same normalizer as navigation keys (disk art releases immediately instead of ~2.5s fallback); late cover_ready palette uses two-phase chrome+player + deferred playlist flush instead of a full `apply_theme`; menu/playlist-container skip unchanged QSS; facet prewarm defers while loading / just after load.
-- Digest Preview / Add+Play expands + paint-flushes the mini tracklist first, then starts `load_url` on the next tick (bypasses nav cooldown queue) so the popup isn’t blank before load work. Track fetch shares the player’s release-metadata memo. Mid-load chrome+player theme still runs during load (deferring it until after playback was hitching play/fan spinners).
-- Following Digest open + album nav: freeze digest paint during mid-load/flush/theme QSS; defer Preview playlist-sidebar mirroring until load settles; suppress all-lists facet rebuild while Digest is visible (resume on close); two-phase theme even when fast native resolve clears `is_loading` before the theme timer; cover-wait treats truncated playlist slugs as matching the full Bandcamp path.
-- Digest **Preview** / **Add + Play**: circulating accent-gradient border starts on mouse-down (before load work); load/tracklist deferred one tick so the border paints first. Clears when autoplay settles / overlay reveals / dialog closes.
-- Playlist scroll stays put when Digest Preview / nested tracklist inserts or clears above the visible queue (viewport-anchor restore instead of absolute scrollbar + no auto-scroll-to-Preview).
-- Digest wishlist hearts remember state across reload (session + digest cache map); toggle sends an explicit add/remove target so an empty heart never uncollects a still-wishlisted release.
-- Digest Preview mini tracklist selection follows the real now-playing/showcase track (and stays in sync when the track changes from the playlist), not just the first row.
-- Playlist no longer jumps to the bottom when expanding/collapsing nested tracks under Digest Preview (or double-clicking that row): viewport anchor prefers the Preview/now-playing row when nest churn is below it.
+- Playlist scroll stays put when Digest Preview / nested tracklist inserts or clears above the visible queue (viewport-anchor restore; no auto-scroll-to-Preview). Expanding/collapsing nested tracks under Preview prefers the Preview/now-playing row as the anchor.
 - Startup Digest Preview: playlist nest stays on-screen (no longer re-pins the prior queue album after insert); visible sidebar mirrors mid-load; now-playing row match uses digest/native URLs; Digest page scroll preserved when the mini tracklist expands.
+- Digest wishlist hearts remember state across reload (session + digest cache map); toggle sends an explicit add/remove target so an empty heart never uncollects a still-wishlisted release.
 - House-style chrome: soft translucent fills for hover/checked (including focus/pressed stacks) instead of accent outline rings; playlist Albums/Tracks tabs use a stronger selected fill; leftover title-bar / detached / nano / IV chrome outline hovers converted. Keyboard focus ring and cover-overlay contrast buttons keep accent borders.
 - Playlist header icons (menu / search / detach / minimize / refresh) use explicit soft leaf stylesheets — search-panel theme no longer restores accent outlines, and clearing leaf sheets no longer drops hover.
-- With playlist search off (`PLAYLIST_SEARCH_ENABLED`), skip search-facet index warm/prewarm/disk flush and enrich-gate startup work. `LibraryIndex` still builds for Load Album List counts and the thumbnail helper.
-- Search-off idle trim: do not auto-start the enrich helper / Job B or results store at startup; skip search-field piggyback writes and LibraryIndex-dropping search-cache invalidates; slim `LibraryIndex` builds (no search corpus / search_missing scan). In-process session thumbs still hydrate.
-- Nano track title button caps width to the window (like album) and uses soft-fill overlays so selection/hover no longer bleeds past the right edge.
 
 ### Fixed
 - Albums-tab nested tracklist sticking under a leftover Digest **Previewing** section (last preview name) after navigating to other albums — nest now follows real playback, and leaving Preview clears that ephemeral section.
@@ -65,6 +59,11 @@ Post-4.2.0 follow-ups: Client Challenge hardening for native HTTP, Following fee
 - Native autoplay no longer requires a live WebEngine page before starting the planned track (first / resume).
 - Digest blank-well loading spinner sitting too low / drifting as the dialog layout settled.
 - Playlist album numbering shifting when nested playing-album tracks are open (numbers now skip nested track rows).
+
+### Distribution
+- Packaging stamps **4.2.1** (app `__version__`, Inno Setup → `BenisBandcampPlayer-Setup-4.2.1`, PE version resources, `launcher_manifest.json`).
+- **New launcher build required** (version stamp + update manifest URLs/SHA for in-app updates).
+- In-app Update ZIP: `BandcampMiniPlayer-4.2.1-Update.zip` (full replace over the app folder; settings/playlists preserved). Existing **4.2.0** installs can use the in-app updater once this release is published.
 
 ## [4.2.0] - 2026-11-22
 
