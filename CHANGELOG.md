@@ -5,9 +5,9 @@ All notable changes to the Bandcamp Player will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [4.2.1] - Unreleased
+## [4.2.1] - 2026-12-03
 
-Post-4.2.0 follow-ups: Client Challenge hardening for native HTTP, Following feed dig + digest popup, and a few UX nits. Open-source / rebrand prep below (no new packaged release yet).
+Post-4.2.0 follow-ups: Client Challenge hardening for native HTTP, Following feed dig + digest popup, playlist nest fixes, open-source / **Bandcamp Mini Player** rebrand.
 
 ### Added
 - **Open source (MIT)**: `LICENSE`, rewritten README / `EULA.txt` (Bandcamp disclaimer retained), `.gitignore` for user data and build artifacts. Source tree on GitHub (`Bandcamp-Mini-Player`; former `Beni-BandcampPlayer` redirects). Public tree trimmed (session docs, design working folders, local debug helpers kept local-only).
@@ -19,7 +19,7 @@ Post-4.2.0 follow-ups: Client Challenge hardening for native HTTP, Following fee
 - Playlist ⋮ menu **Show Playing Album Tracks in List** (on by default): nest the now-playing album’s tracks under that row on the Albums tab (regular, nano, and image-viewer playlists). Click the album row to expand/collapse; double-click still loads the album.
 
 ### Changed
-- **Rebrand (prep):** user-facing name is **Bandcamp Mini Player** (window titles, About, tray, dialogs). Packaged `.exe` / installer / AppUserModelID stay on the previous names until the next release build. Memorial note for Beni kept in the README.
+- **Rebrand:** user-facing name is **Bandcamp Mini Player** (window titles, About, tray, dialogs, helper process title). Packaged `.exe` / install folder / AppUserModelID keep the previous names this release so upgrades stay seamless. Memorial note for Beni kept in the README.
 - Update-check / Help links target `github.com/bshurikan/Bandcamp-Mini-Player`.
 - Off-process loading spinner stays glued while dragging (main / Digest / Settings): host moves the child HWND with Win32 `SetWindowPos` (same idea as IV canvas), instead of locking the window or lagging over stdin IPC.
 - Nano player minimum width raised to **580px** so window controls aren’t clipped.

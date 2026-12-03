@@ -441,7 +441,10 @@ def _configure_logging(install_root: Optional[Path] = None) -> None:
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
 
-PROCESS_TITLE = "Beni Bandcamp Helper"
+try:
+    from modules.app_constants import APP_HELPER_PROCESS_TITLE as PROCESS_TITLE
+except Exception:
+    PROCESS_TITLE = "Bandcamp Mini Player Helper"
 
 
 def _set_process_title(title: str = PROCESS_TITLE) -> None:

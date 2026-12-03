@@ -3,12 +3,12 @@
 ;   "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\BeniBandcampPlayer.iss
 
 #define MyAppName "Beni's Bandcamp Player"
-#define MyAppVersion "4.2.0"
-#define MyAppVersionFull "4.2.0.0"
+#define MyAppVersion "4.2.1"
+#define MyAppVersionFull "4.2.1.0"
 #define MyAppPublisher "bshurikan"
-#define MyAppURL "https://github.com/bshurikan/Beni-BandcampPlayer"
+#define MyAppURL "https://github.com/bshurikan/Bandcamp-Mini-Player"
 #define MyAppExeName "Beni's Bandcamp Player.exe"
-#define MyAppSetupFileBase "BenisBandcampPlayer-Setup-4.2.0"
+#define MyAppSetupFileBase "BenisBandcampPlayer-Setup-4.2.1"
 ; Relative to this .iss file (installer\)
 #define DistDir "..\dist\Beni's Bandcamp Player"
 #define MyAppAssocName MyAppName

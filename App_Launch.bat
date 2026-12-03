@@ -1,8 +1,8 @@
 @echo off
-REM Beni's Bandcamp Player - Direct Runner (keeps console open on error)
+REM Bandcamp Mini Player - Direct Runner (keeps console open on error)
 REM Use this to run bandcamp_pl_gui.py directly and see any errors
 
-echo Beni's Bandcamp Player - Direct Runner
+echo Bandcamp Mini Player - Direct Runner
 echo ================================
 echo.
 
@@ -34,7 +34,7 @@ set LIGHT_DEBUG=0
 
 REM Run the script and capture errors
 echo Console logging: INFO ^(use Debug launcher for DEBUG^)
-echo Starting Beni's Bandcamp Player...
+echo Starting Bandcamp Mini Player...
 echo.
 python bandcamp_pl_gui.py
 

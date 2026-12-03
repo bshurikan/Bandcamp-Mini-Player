@@ -5,7 +5,7 @@ Proof of concept using PySide6 with QWebEngineView
 """
 
 # Application version (update this when releasing)
-__version__ = "4.2.0"
+__version__ = "4.2.1"
 
 # Release name / edition label (optional)
 __edition__ = ""

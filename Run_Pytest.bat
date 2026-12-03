@@ -1,8 +1,8 @@
 @echo off
-REM Beni's Bandcamp Player - Playback contract tests (optional dev tool; NOT required to run the app)
+REM Bandcamp Mini Player - Playback contract tests (optional dev tool; NOT required to run the app)
 REM Runs pure-Python pytest for shuffle/repeat navigation and album-shuffle session logic.
 
-echo Beni's Bandcamp Player - Contract Tests
+echo Bandcamp Mini Player - Contract Tests
 echo =====================================
 echo.
 echo These tests do not start the player or WebEngine. They are optional.

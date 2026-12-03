@@ -23,7 +23,15 @@ def handoff_data_dir() -> Path:
         base = os.environ.get("APPDATA", os.path.expanduser("~"))
     else:
         base = os.path.expanduser("~")
-    return Path(base) / "Beni's Bandcamp Player"
+    try:
+        from modules.app_constants import APP_LOCK_DIR_NAME, APP_LOCK_DIR_NAME_LEGACY
+    except Exception:
+        APP_LOCK_DIR_NAME = "Bandcamp Mini Player"
+        APP_LOCK_DIR_NAME_LEGACY = "Beni's Bandcamp Player"
+    primary = Path(base) / APP_LOCK_DIR_NAME
+    legacy = Path(base) / APP_LOCK_DIR_NAME_LEGACY
+    # Prefer the rebranded folder; fall back so in-flight updates still find a ready marker.
+    return primary if primary.exists() or not legacy.exists() else legacy
 
 
 def shutdown_ready_path() -> Path:

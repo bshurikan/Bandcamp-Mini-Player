@@ -203,7 +203,7 @@ def _human(n: int) -> str:
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Build Update Diff - Beni's Bandcamp Player")
+        self.title("Build Update Diff - Bandcamp Mini Player")
         self.geometry("980x680")
         self.minsize(820, 560)
 

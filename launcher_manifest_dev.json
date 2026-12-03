@@ -1,17 +1,15 @@
 {
-  "version": "4.2.0",
-  "release_date": "2026-11-22",
-  "release_url": "https://github.com/bshurikan/Bandcamp-Mini-Player/releases/tag/v4.2.0",
-  "update_package_url": "",
-  "update_package_sha256": "",
+  "version": "4.2.1",
+  "release_date": "2026-12-03",
+  "release_url": "https://github.com/bshurikan/Bandcamp-Mini-Player/releases/tag/v4.2.1",
+  "update_package_url": "https://github.com/bshurikan/Bandcamp-Mini-Player/releases/download/v4.2.1/BandcampMiniPlayer-4.2.1-Update.zip",
+  "update_package_sha256": "8a9ac540dafd67171af915135ab7a3610ba7ca78b4a9dc8272e79905de0661a0",
   "notes": [
-		"Native Playback - Albums play without embedding Bandcamp's page player. Faster startup, less RAM, and a smoother desktop feel.",
-		"Sign-In Only Browser - WebEngine opens only for Bandcamp login; wishlist, follow, and account state use lightweight HTTP with a secure Windows session file.",
-		"Silky Loading Spinner - Startup, URL loads, shutdown, and Settings theme Applying stay smooth while the main UI is busy.",
-		"Album Theme from Cover Art - Palette comes from the cover (Dark/Light adapt) because Bandcamp often blocks page-palette crawls; looks great in practice.",
-		"Design Refresh - Softer controls, clearer now-playing rows, refined progress knob, and album-theme chrome that follows your cover art.",
-		"Quality of Life - Jump lists center the current item, progress focus ring behaves for keyboard nav, and legacy webview-only Advanced options are hidden in native mode.",
-		"Thanks - Special thanks to everyone who tested and reported issues on the 4.1 line.",
-		"Note: Manual update required - Please download the latest Setup and reinstall. Your settings and playlists will be preserved. Future smaller updates can use the in-app updater again."
+    "v4.2.1 \u2014 Following Digest, open-source Bandcamp Mini Player rebrand, and Client Challenge reliability fixes.",
+    "Following Digest \u2014 modeless popup for new releases from artists and labels you follow (Preview / Add / Wishlist), plus a refreshable dig playlist.",
+    "Open source (MIT) as Bandcamp Mini Player on GitHub. AppData migrates from the previous product-name folders automatically. UI uses the new name; the packaged exe name is unchanged this release for seamless upgrades.",
+    "Client Challenge \u2014 native HTTP (metadata, streams, fan/wishlist) uses pinned Chrome TLS profiles so Bandcamp challenge pages no longer break playback or make login look expired.",
+    "Playlist nest / Digest Preview \u2014 fewer wrong nests under the wrong album, less scroll jumping, and softer house-style chrome.",
+    "Update \u2014 Setup reinstall or extract the Update ZIP over your app folder. Settings and playlists are preserved. Existing 4.2.0 installs can use the in-app updater once this release is published."
   ]
 }

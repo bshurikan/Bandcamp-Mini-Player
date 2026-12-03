@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from modules.app_constants import APP_DISPLAY_NAME, APP_EXE_NAME
 from modules.keyboard_focus import KeyboardFocusApplication, global_keyboard_focus_ring_qss
 from modules.utils import _contrasting_border, _hex_luminance, _lighten_hex, progress_bar_groove_background
 
@@ -825,7 +826,7 @@ def show_themed_headline_ok_dialog(
     body_is_rich_text: bool = False,
     position_dialog: Optional[Callable[[QDialog], None]] = None,
 ) -> None:
-    """Accent-frame modal: bold headline + body + centered OK + Tab-reveal focus ring (same pattern as About Beni's Bandcamp Player)."""
+    """Accent-frame modal: bold headline + body + centered OK + Tab-reveal focus ring (same pattern as About)."""
     p = resolve_palette(parent=parent)
     text_primary = p.get("text_primary", "#e0e0e0")
     link_color = p.get("accent", "#4a9eff")
@@ -1081,7 +1082,7 @@ def show_replace_instance_confirm_dialog(settings, *, other_pid: Optional[int] =
     text_primary = p.get("text_primary", "#e0e0e0")
     text_secondary = p.get("text_secondary", text_primary)
     dlg = QDialog(None)
-    dlg.setWindowTitle("Beni's Bandcamp Player")
+    dlg.setWindowTitle(APP_DISPLAY_NAME)
     dlg.setModal(True)
     dlg.setWindowFlags(
         dlg.windowFlags()
@@ -1255,7 +1256,7 @@ def _show_crash_recovery_dialog_flash(parent: QWidget, message: str, p: dict, *,
     QTimer.singleShot(ms, _hide)
 
 
-_SAFE_MODE_LAUNCH_INSTRUCTIONS_HTML = """
+_SAFE_MODE_LAUNCH_INSTRUCTIONS_HTML = f"""
 <p>
 <b>Safe mode is now enabled in the startup profile.</b></p>
 <p>Hardware acceleration is disabled to avoid issues with
@@ -1263,15 +1264,12 @@ incompatible GPU drivers causing crashes or high CPU use.
 </p>
 <p><b>What to know:</b></p>
 <ul>
-<li>You can now launch <b>Beni's Bandcamp Player.exe</b> normally (safe mode is enabled in the settings).</li>
+<li>You can now launch <b>{APP_EXE_NAME}</b> normally (safe mode is enabled in the settings).</li>
 <li>GPU Shader effects are unavailable in Image Viewer while in safe mode.</li>
 <li>Safe mode can be turned off in <b>Settings &gt; Advanced</b>.</li>
 <li>For better battery life on this PC, choose <b>Use Battery saver performance</b> below.</li>
 </ul>
-<p>
-Stay safe,<br>
-Beni's Safe Mode Committee
-</p>
+<p>Stay safe.</p>
 """
 
 SAFE_MODE_DIALOG_GOT_IT = 0
@@ -1298,7 +1296,7 @@ def show_safe_mode_launch_dialog(settings) -> int:
         return None
 
     dlg = QDialog(None)
-    dlg.setWindowTitle("Beni's Bandcamp Player - Safe Mode")
+    dlg.setWindowTitle(f"{APP_DISPLAY_NAME} - Safe Mode")
     dlg.setModal(True)
     dlg.setMinimumWidth(520)
     dlg.setWindowFlags(
@@ -1400,7 +1398,7 @@ def show_crash_recovery_dialog(
         _show_crash_recovery_dialog_flash(dlg, message, p)
 
     dlg = QDialog(None)
-    dlg.setWindowTitle("Beni's Bandcamp Player")
+    dlg.setWindowTitle(APP_DISPLAY_NAME)
     dlg.setModal(True)
     dlg.setMinimumWidth(520)
     dlg.setWindowFlags(

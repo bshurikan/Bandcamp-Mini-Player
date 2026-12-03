@@ -13,6 +13,6 @@ scipy>=1.11.0
 # Imported lazily; the GUI itself still scales with QPixmap, so this is only required for the
 # headless helper / off-Qt thumbnail regeneration path.
 Pillow>=10.0.0
-# Renames the background helper process so it shows up as "Beni Bandcamp Helper" instead of a
+# Renames the background helper process so it shows up as "Bandcamp Mini Player Helper" instead of a
 # bare "python.exe" in Task Manager / Process Explorer. Imported lazily; harmless if missing.
 setproctitle>=1.3.0

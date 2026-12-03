@@ -11,7 +11,7 @@ set "ISS=installer\BeniBandcampPlayer.iss"
 set "OUT=dist\installer"
 
 echo ========================================
-echo Inno Setup - Beni Bandcamp Player
+echo Inno Setup - Bandcamp Mini Player
 echo ========================================
 echo.
 echo Working directory:

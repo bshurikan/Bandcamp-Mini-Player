@@ -1,10 +1,10 @@
 @echo off
-REM Beni's Bandcamp Player - Direct Runner with the background enrichment HELPER process enabled.
+REM Bandcamp Mini Player - Direct Runner with the background enrichment HELPER process enabled.
 REM Same as App_Launch.bat but sets BANDCAMP_HELPER_PROCESS=1 so a Qt-free child process does the
 REM metadata/search/artist-bio/thumbnail fetch+parse off the GUI thread. You should see a second
 REM python.exe (command line ends with "bandcamp_pl_gui.py --helper") and Logs\helper.log appear.
 
-echo Beni's Bandcamp Player - Direct Runner (Helper enabled)
+echo Bandcamp Mini Player - Direct Runner (Helper enabled)
 echo ================================
 echo.
 
@@ -40,7 +40,7 @@ set BANDCAMP_HELPER_PROCESS=1
 REM Run the script and capture errors
 echo Console logging: INFO ^(use the Helper Debug launcher for DEBUG^)
 echo Background helper: ENABLED ^(BANDCAMP_HELPER_PROCESS=1^)
-echo Starting Beni's Bandcamp Player...
+echo Starting Bandcamp Mini Player...
 echo.
 python bandcamp_pl_gui.py
 

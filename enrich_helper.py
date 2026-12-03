@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Beni's Bandcamp Player — standalone enrichment helper.
+Bandcamp Mini Player — standalone enrichment helper.
 
 Run from source:  python enrich_helper.py --db <path/to/results.sqlite>
 Frozen one-file:  enrich_helper.exe --db <path/to/results.sqlite>

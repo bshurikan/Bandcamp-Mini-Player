@@ -11,6 +11,8 @@ APP_ID = "bshurikan.BandcampMiniPlayer"
 APP_ID_LEGACY = "bshurikan.BeniBandcampPlayer"
 # Frozen launcher / helper exe basename until the next packaged release renames it.
 APP_EXE_NAME = "Beni's Bandcamp Player.exe"
+# Task Manager / setproctitle label for the enrichment helper process.
+APP_HELPER_PROCESS_TITLE = "Bandcamp Mini Player Helper"
 # Single-instance lock folder under %APPDATA% (and legacy folder to honor).
 APP_LOCK_DIR_NAME = APP_DISPLAY_NAME
 APP_LOCK_DIR_NAME_LEGACY = APP_DISPLAY_NAME_LEGACY

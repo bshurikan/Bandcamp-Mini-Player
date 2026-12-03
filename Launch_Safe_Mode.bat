@@ -1,9 +1,9 @@
 @echo off
-REM Beni's Bandcamp Player - Safe mode launcher (full software graphics)
+REM Bandcamp Mini Player - Safe mode launcher (full software graphics)
 REM For PCs with EGL/GPU errors, high CPU, or a blank Bandcamp page.
-REM Place this file in the same folder as "Beni's Bandcamp Player.exe" and run it.
+REM Place this file in the same folder as the packaged player .exe and run it.
 
-echo Beni^'s Bandcamp Player - Safe Mode Launcher
+echo Bandcamp Mini Player - Safe Mode Launcher
 echo ================================
 echo.
 echo Starting with full software graphics (safe mode).
@@ -52,10 +52,11 @@ del "%_SAFE_PS1%" 2>nul
 set DEBUG=0
 set LIGHT_DEBUG=0
 
+REM Packaged exe basename is still legacy until the next installer release.
 set "BBP_EXE=%~dp0Beni's Bandcamp Player.exe"
 
 if exist "%BBP_EXE%" (
-    echo Launching Beni^'s Bandcamp Player.exe ...
+    echo Launching Bandcamp Mini Player...
     echo.
     start "" "%BBP_EXE%"
     echo Started in safe mode. You can close this window.
@@ -79,9 +80,9 @@ if not errorlevel 1 (
     exit /b 0
 )
 
-echo ERROR: Could not find "Beni's Bandcamp Player.exe" in this folder.
+echo ERROR: Could not find the player .exe in this folder.
 echo.
-echo Place Launch_Safe_Mode.bat in your Beni^'s Bandcamp Player folder
+echo Place Launch_Safe_Mode.bat in the app folder
 echo ^(the same folder as the .exe and _internal folder^).
 echo.
 echo For the normal installed app you do not need Python.

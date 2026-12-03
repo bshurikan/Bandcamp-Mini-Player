@@ -71,7 +71,7 @@ a = Analysis(
         # (modules/bandcamp_tralbum_prefetch.py); the app is run via runpy so only hiddenimports are
         # scanned, hence the explicit entry.
         'ast',
-        # Renames the enrichment helper child to "Beni Bandcamp Helper" in Task Manager. Declared in
+        # Renames the enrichment helper child to "Bandcamp Mini Player Helper" in Task Manager. Declared in
         # requirements.txt but imported lazily in modules/helper_main.py, so it must be listed here to
         # actually get bundled.
         'setproctitle',

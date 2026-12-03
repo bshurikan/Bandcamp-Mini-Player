@@ -22,7 +22,12 @@ RECOVERY_CONTINUE = 0
 RECOVERY_RESET = 1
 RECOVERY_EXIT = 2
 
-GITHUB_ISSUES_URL = "https://github.com/bshurikan/Beni-BandcampPlayer/issues"
+try:
+    from modules.app_constants import GITHUB_URL
+
+    GITHUB_ISSUES_URL = f"{GITHUB_URL}/issues"
+except Exception:
+    GITHUB_ISSUES_URL = "https://github.com/bshurikan/Bandcamp-Mini-Player/issues"
 
 
 def resolve_app_root() -> Path:
@@ -347,7 +352,7 @@ def build_crash_report(
     state = read_state(root)
     last = state.get("last_crash") if isinstance(state.get("last_crash"), dict) else {}
     lines = [
-        "Beni's Bandcamp Player crash report",
+        "Bandcamp Mini Player crash report",
         f"App version: {app_version}",
         f"OS: {sys.platform} {getattr(os, 'name', '')}",
         f"Crash fingerprint: {offer.fingerprint}",

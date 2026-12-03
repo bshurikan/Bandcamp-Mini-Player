@@ -398,7 +398,7 @@ def run(argv: list[str] | None = None) -> int:
     log_iv_canvas_startup_steps(context="subprocess")
     deferred = iv_canvas_startup_step_enabled(2)
 
-    app = QApplication(sys.argv[:1] or ["BeniBandcampPlayer-IVCanvas"])
+    app = QApplication(sys.argv[:1] or ["BandcampMiniPlayer-IVCanvas"])
     app.setQuitOnLastWindowClosed(True)
     proc = IvCanvasProcess(str(args.session), deferred_surface=deferred)
     if deferred:

@@ -21,12 +21,12 @@ VSVersionInfo(
           [
             StringStruct('CompanyName', 'bshurikan'),
             StringStruct('FileDescription', "Beni's Bandcamp Player"),
-            StringStruct('FileVersion', '4.2.0.0'),
+            StringStruct('FileVersion', '4.2.1.0'),
             StringStruct('InternalName', 'BeniBandcampPlayer'),
             StringStruct('LegalCopyright', 'Copyright (c) bshurikan'),
             StringStruct('OriginalFilename', "Beni's Bandcamp Player.exe"),
             StringStruct('ProductName', "Beni's Bandcamp Player"),
-            StringStruct('ProductVersion', '4.2.0.0')
+            StringStruct('ProductVersion', '4.2.1.0')
           ]
         )
       ]

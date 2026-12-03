@@ -29,8 +29,8 @@ from pathlib import Path
 
 
 APP_ID = "bshurikan.BeniBandcampPlayer"
-PRODUCT_NAME = "Beni's Bandcamp Player"
-FILE_DESCRIPTION = "Beni's Bandcamp Player"
+PRODUCT_NAME = "Bandcamp Mini Player"
+FILE_DESCRIPTION = "Bandcamp Mini Player"
 COMPANY_NAME = "bshurikan"
 ORIGINAL_FILENAME = "QtWebEngineProcess.exe"
 RCEDIT_DOWNLOAD_URL = "https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe"

@@ -19,13 +19,13 @@ VSVersionInfo(
           '040904B0',
           [
             StringStruct('CompanyName', 'bshurikan'),
-            StringStruct('FileDescription', "Beni's Bandcamp Player Enrich Helper"),
-            StringStruct('FileVersion', '4.2.0.0'),
+            StringStruct('FileDescription', "Bandcamp Mini Player Enrich Helper"),
+            StringStruct('FileVersion', '4.2.1.0'),
             StringStruct('InternalName', 'enrich_helper'),
             StringStruct('LegalCopyright', 'Copyright (c) bshurikan'),
             StringStruct('OriginalFilename', 'enrich_helper.exe'),
-            StringStruct('ProductName', "Beni's Bandcamp Player"),
-            StringStruct('ProductVersion', '4.2.0.0')
+            StringStruct('ProductName', "Bandcamp Mini Player"),
+            StringStruct('ProductVersion', '4.2.1.0')
           ]
         )
       ]

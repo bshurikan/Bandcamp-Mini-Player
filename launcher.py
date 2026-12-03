@@ -4,7 +4,7 @@ Self-contained launcher that bundles Python and auto-updates the main script.
 """
 
 # Launcher version (update this when releasing a new launcher.exe)
-__version__ = "4.2.0"
+__version__ = "4.2.1"
 
 import sys
 import os

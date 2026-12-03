@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Beni's Bandcamp Player — standalone update helper.
+Bandcamp Mini Player — standalone update helper.
 
 Run from source:  python update_helper.py <job.json>
 Frozen one-file:  update_helper.exe <job.json>
@@ -13,7 +13,7 @@ Job file JSON keys:
   shutdown_ready    (str, optional) path to a ready marker file written on shutdown
   download_url      (str) HTTPS URL to the update .zip (update mode only)
   zip_sha256        (str, optional) hex SHA-256 of the zip file; verified after download
-  restart_exe       (str) absolute path to Beni's Bandcamp Player.exe (or python.exe in dev)
+  restart_exe       (str) absolute path to Bandcamp Mini Player.exe (or legacy packaged exe) (or python.exe in dev)
   restart_args      (list[str], optional) extra argv after restart_exe (dev source launches)
   silent            (bool, optional) restart mode only; default true hides helper UI
   expected_version  (str, optional) informational only for UI
@@ -215,7 +215,7 @@ def _download_file(
     progress_cb: Callable[[int, int], None],
     log_path: Optional[Path],
 ) -> None:
-    req = Request(url, headers={"User-Agent": "BeniBandcampUpdateHelper/1.0"})
+    req = Request(url, headers={"User-Agent": "BandcampMiniPlayerUpdateHelper/1.0"})
     with urlopen(req, timeout=120) as resp:
         total = int(resp.headers.get("Content-Length") or 0)
         done = 0
@@ -362,7 +362,7 @@ def _apply_zip(zip_path: Path, install_root: Path, log_path: Optional[Path], sta
             if last_err is not None:
                 raise PermissionError(
                     f"Could not write {dest} - file still in use after retries. "
-                    "Close Beni's Bandcamp Player and any QtWebEngine processes in Task Manager, then try again."
+                    "Close Bandcamp Mini Player and any QtWebEngine processes in Task Manager, then try again."
                 ) from last_err
             elapsed_ms = int((time.monotonic() - t0) * 1000)
             _log(f"Extract ok ({i + 1}/{len(names)}): {name} in {elapsed_ms}ms", log_path)
@@ -391,7 +391,10 @@ def _clear_instance_lock_before_relaunch(log_path: Optional[Path]) -> None:
         base = os.environ.get("APPDATA", os.path.expanduser("~"))
     else:
         base = os.path.expanduser("~")
-    lock_path = Path(base) / "Beni's Bandcamp Player" / "instance.lock"
+    lock_path = Path(base) / "Bandcamp Mini Player" / "instance.lock"
+    legacy_lock = Path(base) / "Beni's Bandcamp Player" / "instance.lock"
+    if not lock_path.exists() and legacy_lock.exists():
+        lock_path = legacy_lock
     try:
         if lock_path.is_file():
             lock_path.unlink()
@@ -596,13 +599,13 @@ def run_restart_job(job: dict[str, Any], log_path: Optional[Path]) -> int:
 
     root = tk.Tk()
     root.withdraw()
-    root.title("Beni's Bandcamp Player")
+    root.title("Bandcamp Mini Player")
     root.resizable(False, False)
     _apply_window_icon(root, icon_path)
 
     _win_w = 460
     initial_status = (
-        "Waiting for Beni's Bandcamp Player to finish closing…"
+        "Waiting for Bandcamp Mini Player to finish closing…"
         if wait_pid
         else "Restarting…"
     )
@@ -650,7 +653,7 @@ def run_restart_job(job: dict[str, Any], log_path: Optional[Path]) -> int:
                 log_path=log_path,
             ):
                 msg = (
-                    "Beni's Bandcamp Player did not finish closing in time.\n\n"
+                    "Bandcamp Mini Player did not finish closing in time.\n\n"
                     "Close it in Task Manager, then try again."
                 )
 
@@ -664,7 +667,7 @@ def run_restart_job(job: dict[str, Any], log_path: Optional[Path]) -> int:
                 return
 
             root.after(0, stop_idle_pulse)
-            root.after(0, lambda: status_var.set("Starting Beni's Bandcamp Player…"))
+            root.after(0, lambda: status_var.set("Starting Bandcamp Mini Player…"))
             _launch_player_process(restart_exe, restart_args, install_root, log_path)
             _log("Restart launch complete", log_path)
             root.after(0, root.destroy)
@@ -750,13 +753,13 @@ def _run_update_job_body(
 
     root = tk.Tk()
     root.withdraw()
-    root.title("Beni's Bandcamp Player Updater")
+    root.title("Bandcamp Mini Player Updater")
     root.resizable(False, False)
     _apply_window_icon(root, icon_path)
 
     _updater_w = 520
     initial_status = (
-        "Waiting for Beni's Bandcamp Player to finish closing…"
+        "Waiting for Bandcamp Mini Player to finish closing…"
         if wait_pid
         else "Preparing…"
     )
@@ -840,7 +843,7 @@ def _run_update_job_body(
                             root,
                             "Update complete",
                             "The update was installed successfully.\n\n"
-                            "Would you like to start Beni's Bandcamp Player now?",
+                            "Would you like to start Bandcamp Mini Player now?",
                             icon_path,
                         )
                     )
@@ -868,7 +871,7 @@ def _run_update_job_body(
                         err.withdraw()
                         messagebox.showerror(
                             "Could not start",
-                            f"{e}\n\nYou can start Beni's Bandcamp Player manually.",
+                            f"{e}\n\nYou can start Bandcamp Mini Player manually.",
                             parent=err,
                         )
                         err.destroy()
@@ -904,8 +907,8 @@ def _run_update_job_body(
                 log_path=log_path,
             ):
                 msg = (
-                    "Beni's Bandcamp Player did not finish closing in time.\n\n"
-                    "Close it in Task Manager (Beni's Bandcamp Player.exe), then run the updater again."
+                    "Bandcamp Mini Player did not finish closing in time.\n\n"
+                    "Close it in Task Manager, then run the updater again."
                 )
 
                 def _timeout_ui() -> None:

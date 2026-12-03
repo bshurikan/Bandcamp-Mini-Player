@@ -40,9 +40,13 @@ def check_and_install_dependencies():
         print(f"\nMissing dependencies: {', '.join(missing)}")
         print("Attempting to install automatically...\n")
 
-        # Script dir = Beni's Bandcamp Player folder (parent of modules/)
+        # Script dir = app folder (parent of modules/)
         script_dir = Path(__file__).resolve().parent.parent
         requirements_file = script_dir / "requirements.txt"
+        try:
+            from modules.app_constants import APP_DISPLAY_NAME as _app_name
+        except Exception:
+            _app_name = "Bandcamp Mini Player"
         if requirements_file.exists():
             try:
                 result = subprocess.run(
@@ -63,12 +67,12 @@ def check_and_install_dependencies():
                             print(f"Warning: Dependencies were installed but import still fails: {e}")
                             print("You may need to restart the script for changes to take effect.\n")
                             if missing_core:
-                                print("Please restart Beni's Bandcamp Player and try again.")
+                                print(f"Please restart {_app_name} and try again.")
                                 input("Press Enter to exit...")
                                 sys.exit(1)
                     if missing_optional and not missing_core:
                         print("Optional dependencies were installed/updated.")
-                        print("Please restart Beni's Bandcamp Player for them to take effect.\n")
+                        print(f"Please restart {_app_name} for them to take effect.\n")
                 else:
                     print("Failed to install dependencies automatically.")
                     print("Please run: pip install -r requirements.txt")

@@ -11,6 +11,7 @@ from PySide6.QtCore import Qt, QTimer, QSize, QPoint, QRect, QEvent, QObject, QR
 from PySide6.QtGui import QImage, QImageReader, QPixmap, QPainter, QColor, QDragEnterEvent, QDropEvent
 from PySide6.QtWidgets import QWidget
 
+from modules.app_constants import APP_DISPLAY_NAME
 from modules.iv_canvas_cover import IvCanvasCover, build_cover_display_qimage
 from modules.iv_url_loading_overlay import IvUrlLoadingOverlay
 from modules.iv_canvas_viz_engine import IvCanvasVizEngine
@@ -268,7 +269,7 @@ class IvCanvasSurface(QWidget):
         self._geometry_apply_timer = QTimer(self)
         self._geometry_apply_timer.setSingleShot(True)
         self._geometry_apply_timer.timeout.connect(self._flush_coalesced_remote_geometry)
-        self.setWindowTitle("Beni's Bandcamp Player - Image Viewer Canvas")
+        self.setWindowTitle(f"{APP_DISPLAY_NAME} - Image Viewer Canvas")
         self._apply_window_flags(pinned=True)
         self.setMinimumSize(635, 635)
 

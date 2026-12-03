@@ -1,5 +1,5 @@
 THIRD-PARTY SOFTWARE NOTICES
-Beni's Bandcamp Player
+Bandcamp Mini Player
 
 This application includes third-party software. Below is a summary of major
 components and their licenses. Full license texts for bundled components are
@@ -71,7 +71,7 @@ See https://fontawesome.com/license/free and https://github.com/spyder-ide/qtawe
 ================================================================================
 PyInstaller bootloader / bundled runtime
 ================================================================================
-PyInstaller: PyInstaller bootloader is used under GPL-2.0-or-later with a bundling exception. This does not affect the license of Beni’s Bandcamp Player itself.
+PyInstaller: PyInstaller bootloader is used under GPL-2.0-or-later with a bundling exception. This does not affect the license of Bandcamp Mini Player itself.
 See https://pyinstaller.org/
 
 ================================================================================
@@ -223,4 +223,4 @@ owners. Use of Bandcamp through this app is subject to Bandcamp's terms.
 ================================================================================
 Questions
 ================================================================================
-https://github.com/bshurikan/Beni-BandcampPlayer
+https://github.com/bshurikan/Bandcamp-Mini-Player

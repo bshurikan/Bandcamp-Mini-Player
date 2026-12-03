@@ -192,7 +192,7 @@ echo [%TIMESTAMP%] App files copied. dist\Beni's Bandcamp Player\ now has exe + 
 
 for /f "tokens=1-3 delims=/: " %%a in ("%time%") do set TIMESTAMP=%%a:%%b:%%c
 echo [%TIMESTAMP%] [10/10] Branding QtWebEngineProcess.exe for Windows Volume Mixer (best effort)...
-python "tools\brand_qtwebengine_process.py" --dist "dist\Beni's Bandcamp Player" --icon "Logo\icon.ico" --version "4.2.0.0" --auto-download-rcedit
+python "tools\brand_qtwebengine_process.py" --dist "dist\Beni's Bandcamp Player" --icon "Logo\icon.ico" --version "4.2.1.0" --auto-download-rcedit
 if errorlevel 1 (
     echo WARNING: QtWebEngineProcess branding step returned an error. Continuing build.
 )
