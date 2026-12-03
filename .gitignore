@@ -36,8 +36,12 @@ python-*.exe
 
 # Runtime / user data (never publish)
 settings.json
+settings*.json
+settings - *.json
 settings.json.bak*
 settings.json.tmp
+hotkeys_log.txt
+*_log.txt
 *.sqlite
 *.sqlite-*
 *conflicted*
