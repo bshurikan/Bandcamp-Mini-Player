@@ -17651,6 +17651,19 @@ class PlaylistSidebar(QWidget):
         finally:
             self._suppress_list_model_row_signals = False
 
+        # Ephemeral Digest Preview rows are not part of the playlist manager — restore
+        # after every full rebuild so nano/IV mode switches don't lose the section.
+        try:
+            pw = getattr(self, "parent_window", None)
+            if (
+                pw is not None
+                and (getattr(pw, "_digest_preview_url", None) or "").strip()
+                and hasattr(pw, "_reapply_digest_preview_to_sidebar")
+            ):
+                pw._reapply_digest_preview_to_sidebar(self)
+        except Exception:
+            logger.debug("reapply digest preview after load_playlist failed", exc_info=True)
+
         should_skip_thumbs = bool(skip_thumb_enqueue)
         if not should_skip_thumbs and self._is_nano_playlist_clone():
             mw = self._get_main_window_for_thumbnails()

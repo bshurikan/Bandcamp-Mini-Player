@@ -23499,6 +23499,8 @@ class BasePlayerWidget(QWidget):
                         QTimer.singleShot(0, _iv_hydrate_inline)
                         QTimer.singleShot(150, _iv_hydrate_inline)
                         QTimer.singleShot(500, _iv_hydrate_inline)
+                    if hasattr(_pw_h, "_schedule_digest_preview_reapply_passes"):
+                        _pw_h._schedule_digest_preview_reapply_passes()
                 except Exception:
                     pass
                 try:

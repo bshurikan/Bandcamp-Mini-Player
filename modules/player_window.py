@@ -32988,21 +32988,11 @@ class PlayerWindow(QMainWindow):
         # Remember so nano/IV sidebars created or reloaded later still get the section.
         self._digest_preview_url = url
         self._digest_preview_display_text = (display_text or "").strip() or None
-        # Mid-load: still mirror onto the visible playlist immediately so nested tracks
-        # appear under Preview (startup Digest was deferring everything until settle,
-        # then viewport restore scrolled the section off-screen). Defer nano/IV peers.
+        # Mid-load: mirror onto every sidebar that already exists (regular/nano/IV). Keep
+        # pending so a flush still catches sidebars created later during mode switches.
         if getattr(self, "is_loading", False):
             self._digest_preview_playlist_pending = True
-            sb = getattr(self, "playlist_sidebar", None)
-            if sb is not None and hasattr(sb, "ensure_digest_preview_album_row"):
-                try:
-                    sb.ensure_digest_preview_album_row(url, display_text=display_text)
-                except Exception:
-                    logger.debug("ensure digest preview on playlist_sidebar (mid-load) failed", exc_info=True)
-                try:
-                    self._push_digest_preview_tracks_to_sidebar(sb)
-                except Exception:
-                    logger.debug("push digest preview tracks mid-load failed", exc_info=True)
+            self._apply_digest_preview_to_all_sidebars()
             return
         self._digest_preview_playlist_pending = False
         self._apply_digest_preview_to_all_sidebars()
@@ -33042,6 +33032,13 @@ class PlayerWindow(QMainWindow):
             self._apply_digest_preview_to_all_sidebars()
         except Exception:
             logger.debug("flush pending digest preview playlist failed", exc_info=True)
+
+    def _schedule_digest_preview_reapply_passes(self) -> None:
+        """Re-assert Digest Preview on all sidebars after mode switches / list rebuilds."""
+        if not (getattr(self, "_digest_preview_url", None) or "").strip():
+            return
+        for ms in (0, 150, 500):
+            QTimer.singleShot(ms, self._apply_digest_preview_to_all_sidebars)
 
     def clear_digest_preview_from_playlist(self) -> None:
         """Remove transient digest Preview album rows from all playlist sidebars."""
@@ -52872,6 +52869,8 @@ class PlayerWindow(QMainWindow):
             if self.nano_playlist_sidebar:
                 self._highlight_nano_playlist_current_album()
                 self._sync_playlist_current_item_from_web_view(scroll_to_item=False)
+            # load_playlist wipes ephemeral Preview rows — restore after nano list is live.
+            self._schedule_digest_preview_reapply_passes()
             self._reposition_nano_playlist_if_docked_linked()
         except Exception:
             pass

@@ -49,6 +49,7 @@ Album navigation, Digest Preview, and idle/startup work got a focused pass after
 
 ### Fixed
 - Frozen launcher **`No module named 'modules.qt_compat'`** (and similar): launching no longer imports a partial PyInstaller-bundled `modules` package before `bandcamp_pl_gui` — app-root `modules/` always wins on `sys.path`, and any cached `modules*` entries are cleared before runpy / worker dispatch.
+- Digest Preview missing on nano / empty IV Albums tab after Regular→Nano→IV around startup: `load_playlist` was wiping ephemeral Preview rows and mode switches did not always re-mirror them. Preview is restored after every list rebuild and re-asserted on nano/IV mode transitions.
 - Albums-tab nested tracklist sticking under a leftover Digest **Previewing** section (last preview name) after navigating to other albums — nest now follows real playback, and leaving Preview clears that ephemeral section.
 - Playing an album no longer selects an earlier `/track/` single from the same artist (e.g. Chiptronica nest attached under LunarLush) — track→artist-root URL collapse + loose `startswith` matching removed; nest prefers same-kind exact rows.
 - Closing Following Digest no longer collapses the Albums-tab nested tracklist when nest is under a real queue album (only clears nest attached to the ephemeral Preview row).
