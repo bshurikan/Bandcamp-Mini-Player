@@ -11,7 +11,7 @@ Since **v4.2.0 (Native Playback)** this build adds Following Digest, a large per
 ## Highlights
 
 ### 1. Following Digest
-Browse new releases from artists and labels you follow in a modeless popup (Preview / Add / Wishlist), with a refreshable dig playlist, optional show-on-startup, and a temporary **Previewing** section in the playlist while you sample a release.
+Browse new releases from artists and labels you follow in a modeless popup (Preview / Add / Wishlist), with a refreshable dig playlist, **show-on-startup on by default** (untick to opt out), and a temporary **Previewing** section in the playlist while you sample a release.
 
 ### 2. Performance (album nav, theme, idle)
 Focused pass after 4.2.0 so navigating albums and using Digest Preview feel snappier:
