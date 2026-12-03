@@ -12,7 +12,7 @@ Preview Bandcamp releases quickly and conveniently before purchasing (**Note:** 
 
 **License:** [MIT](LICENSE) - source is available; community ports to macOS and Linux are welcome. Official packaged builds today target Windows. See [Legal & Ethical Use](#legal--ethical-use) and `EULA.txt` for Bandcamp-related terms.
 
-> **Development note:** This project was originally built by hand and has been overhauled using AI coding assistants under human direction. Treat it as a living project — review changes, report issues, and expect ongoing cleanup as it opens up.
+> **Development note:** This project was originally built by hand and has been overhauled using AI coding assistants under human direction. Treat it as a living project - review changes, report issues, and expect ongoing cleanup as it opens up.
 
 <div align="center">
 
