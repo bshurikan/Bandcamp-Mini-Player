@@ -13,7 +13,7 @@ Post-4.2.0 follow-up release: **Following Digest**, a large **album-nav / theme 
 - **Open source (MIT)**: `LICENSE`, rewritten README / `EULA.txt` (Bandcamp disclaimer retained), `.gitignore` for user data and build artifacts. Source tree on GitHub (`Bandcamp-Mini-Player`; former `Beni-BandcampPlayer` redirects). Public tree trimmed (session docs, design working folders, local debug helpers kept local-only).
 - **AppData migration** on startup: copies `%APPDATA%` / `%LOCALAPPDATA%\Bandcamp Tools\Beni's Bandcamp Player` → `...\Bandcamp Mini Player` (session, fan state, auth backups, cache) without deleting the legacy folders.
 - **New from Following**: create/refresh a dig playlist from your Bandcamp following feed (new albums & tracks from artists and labels you follow) — no Interesting marks; list stays refreshable.
-- **Following Digest**: modeless themed popup (account menu → Following Digest…) with cover art, Play / Add / Wishlist per release, Refresh, and Open Dig Playlist. Optional startup via Settings → General **or** account-menu **Show Digest on Startup**. Short-lived feed cache.
+- **Following Digest**: modeless themed popup (account menu → Following Digest…) with cover art, Play / Add / Wishlist per release, Refresh, and Open Dig Playlist. **Show on startup is on by default** (Settings → General or account-menu **Show Digest on Startup** to opt out). Short-lived feed cache.
 - Digest **Preview**: compact mini tracklist under the release art (row grows to fit — no inner scrollbar) plus a temporary **Previewing** section in the playlist (header, unnumbered album, divider above the real queue, nested tracks). Switching Preview moves the section; Add / close Digest clears it. Circulating accent-gradient border on Preview / Add + Play starts on mouse-down so the action feels live before load work. Mini tracklist selection follows the real now-playing/showcase track.
 - Settings → General → **Open Application Folder** (opens the install / app root in Explorer).
 - Playlist ⋮ menu **Sort Album List**: by Artist, Album title, or Date (newest/oldest) — one-shot, undoable (same as Reverse).
@@ -33,6 +33,7 @@ Album navigation, Digest Preview, and idle/startup work got a focused pass after
 - **Startup Digest**: waits until main-player autoplay has committed (and the play-button spinner is clear) before opening, so chrome doesn’t get stuck mid-startup.
 
 ### Changed
+- **Following Digest on startup** defaults to **on** for fresh installs and upgrades that never set the preference (so users discover it); untick Show on Startup / Settings → General to opt out. Explicit prior choice is preserved.
 - **Rebrand:** user-facing name is **Bandcamp Mini Player** (window titles, About, tray, dialogs, helper process title). Packaged `.exe` / install folder / AppUserModelID keep the previous names this release so upgrades stay seamless. Memorial note for Beni kept in the README.
 - Update-check / Help links target `github.com/bshurikan/Bandcamp-Mini-Player`.
 - Nano player minimum width raised to **580px** so window controls aren’t clipped; nano track title button caps width to the window and uses soft-fill overlays so selection/hover no longer bleeds past the right edge.

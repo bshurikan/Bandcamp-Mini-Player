@@ -5708,11 +5708,11 @@ class SettingsDialog(QDialog):
             general_page,
         )
         self.general_following_digest_startup.setChecked(
-            bool(settings.get("following_digest_on_startup", False))
+            bool(settings.get("following_digest_on_startup", True))
         )
         self.general_following_digest_startup.setToolTip(
             "After launch, open a visual digest of new releases from artists and labels you follow. "
-            "Off by default. Also available from the account (heart) menu."
+            "On by default; untick to stop showing it at startup. Also available from the account (heart) menu."
         )
         general_layout.addWidget(self.general_following_digest_startup)
         self.general_autoplay_startup = QCheckBox("Autoplay on app startup", general_page)

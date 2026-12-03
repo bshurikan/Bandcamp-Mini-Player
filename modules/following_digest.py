@@ -1076,10 +1076,10 @@ class FollowingDigestDialog(QDialog):
         self.startup_cb.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         try:
             self.startup_cb.setChecked(
-                bool((getattr(parent_window, "settings", None) or {}).get("following_digest_on_startup", False))
+                bool((getattr(parent_window, "settings", None) or {}).get("following_digest_on_startup", True))
             )
         except Exception:
-            self.startup_cb.setChecked(False)
+            self.startup_cb.setChecked(True)
         self.startup_cb.toggled.connect(self._on_startup_toggled)
         self.close_btn = QPushButton("Close", self._container)
         self.refresh_btn.setToolTip("Fetch the latest following feed")

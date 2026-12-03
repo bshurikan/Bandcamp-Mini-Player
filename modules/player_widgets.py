@@ -8626,7 +8626,7 @@ class BasePlayerWidget(QWidget):
             digest_startup = QAction("Show Digest on Startup", self)
             digest_startup.setCheckable(True)
             digest_startup.setChecked(
-                bool((getattr(win, "settings", None) or {}).get("following_digest_on_startup", False))
+                bool((getattr(win, "settings", None) or {}).get("following_digest_on_startup", True))
             )
             digest_startup.setToolTip(
                 "Open Following Digest automatically after launch when signed in "

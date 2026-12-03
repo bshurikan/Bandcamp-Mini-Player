@@ -33125,7 +33125,7 @@ class PlayerWindow(QMainWindow):
         spinner is no longer pending) so opening Digest doesn't leave chrome stuck mid-load.
         """
         try:
-            if not bool((self.settings or {}).get("following_digest_on_startup", False)):
+            if not bool((self.settings or {}).get("following_digest_on_startup", True)):
                 return
             if getattr(self, "_following_digest_startup_shown", False):
                 return
@@ -60984,6 +60984,9 @@ class PlayerWindow(QMainWindow):
                 settings['mini_micro_player_background'] = MINI_MICRO_PLAYER_BG_DEFAULT
         if 'autoplay_on_startup' not in settings:
             settings['autoplay_on_startup'] = True
+        if 'following_digest_on_startup' not in settings:
+            # On by default so 4.2.1+ users discover Following Digest; untick to opt out.
+            settings['following_digest_on_startup'] = True
         if 'resume_track_on_user_load' not in settings:
             settings['resume_track_on_user_load'] = True
         if 'playlist_visible' not in settings:
@@ -61633,7 +61636,7 @@ class PlayerWindow(QMainWindow):
             "global_hotkeys_enabled": self.settings.get("global_hotkeys_enabled", False),
             "global_hotkeys_use_exe": self.settings.get("global_hotkeys_use_exe", False),
             "auto_check_updates": self.settings.get("auto_check_updates", True),  # Preserve auto-check updates setting
-            "following_digest_on_startup": self.settings.get("following_digest_on_startup", False),
+            "following_digest_on_startup": self.settings.get("following_digest_on_startup", True),
             "use_dev_update_manifest": self.settings.get("use_dev_update_manifest", False),
             "transparent_overlay": self.transparent_overlay,  # Save transparent overlay setting
             "theme": self.settings.get("theme", "light"),  # Theme: dark, light, album, custom (default light for first launch)
