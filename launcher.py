@@ -16,18 +16,14 @@ from pathlib import Path
 import json
 import shutil
 
-try:
-    from modules.app_constants import (
-        APP_DISPLAY_NAME,
-        APP_EXE_NAME,
-        GITHUB_OWNER,
-        GITHUB_REPO,
-    )
-except Exception:
-    APP_DISPLAY_NAME = "Bandcamp Mini Player"
-    APP_EXE_NAME = "Beni's Bandcamp Player.exe"
-    GITHUB_OWNER = "bshurikan"
-    GITHUB_REPO = "Bandcamp-Mini-Player"
+# Keep these in sync with modules/app_constants.py — do NOT import modules here.
+# The frozen exe may ship a partial bundled ``modules`` package (worker entrypoints).
+# Importing it at launcher startup caches that incomplete package in sys.modules and
+# then ``bandcamp_pl_gui`` fails with ``No module named 'modules.qt_compat'`` (etc.).
+APP_DISPLAY_NAME = "Bandcamp Mini Player"
+APP_EXE_NAME = "Beni's Bandcamp Player.exe"
+GITHUB_OWNER = "bshurikan"
+GITHUB_REPO = "Bandcamp-Mini-Player"
 
 # GitHub repository information
 REPO_OWNER = GITHUB_OWNER
@@ -35,6 +31,21 @@ REPO_NAME = GITHUB_REPO
 SCRIPT_NAME = "bandcamp_pl_gui.py"
 # Packaged exe basename stays legacy until the next installer release.
 LAUNCHER_EXE_NAME = APP_EXE_NAME
+
+
+def _prefer_on_disk_modules() -> None:
+    """Prefer exe-root ``modules/`` over any partial PyInstaller-bundled copy.
+
+    App files are copied beside the exe by ``copy_app_to_dist.py``. Worker modes and
+    the main GUI must import that full tree — not the subset collected into PYZ.
+    """
+    launcher_dir_str = str(LAUNCHER_DIR)
+    # Keep app root at sys.path[0] (ahead of _MEIPASS / _internal).
+    sys.path[:] = [p for p in sys.path if p != launcher_dir_str]
+    sys.path.insert(0, launcher_dir_str)
+    for name in list(sys.modules):
+        if name == "modules" or name.startswith("modules."):
+            del sys.modules[name]
 
 # Get launcher directory (where launcher.exe is located)
 if hasattr(sys, 'frozen'):
@@ -463,14 +474,14 @@ def run_script_directly():
             os.environ['BANDCAMP_PLAYER_LAUNCHER_VERSION'] = launcher_version
         os.environ['BANDCAMP_PLAYER_APP_ROOT'] = str(LAUNCHER_DIR)
 
-        # App root first so "import modules" resolves to exe dir; then _internal for Python/runtime
-        launcher_dir_str = str(LAUNCHER_DIR)
-        if launcher_dir_str not in sys.path:
-            sys.path.insert(0, launcher_dir_str)
+        # App-root modules must win over any partial PYZ copy collected for workers.
+        _prefer_on_disk_modules()
         if hasattr(sys, 'frozen') and hasattr(sys, '_MEIPASS'):
             internal = str(Path(sys._MEIPASS))
-            if internal not in sys.path:
-                sys.path.insert(0, internal)
+            if internal in sys.path:
+                sys.path.remove(internal)
+            # After app root — runtime/deps only; never ahead of on-disk modules/.
+            sys.path.insert(1, internal)
 
         original_cwd = os.getcwd()
         os.chdir(LAUNCHER_DIR)
@@ -498,20 +509,17 @@ def main():
     # Worker modes must never run the full GUI / single-instance path. The frozen exe is
     # re-invoked as the packaged exe --iv-canvas / --helper; dispatch before runpy.
     if "--iv-canvas" in sys.argv:
-        if LAUNCHER_DIR.as_posix() not in sys.path and str(LAUNCHER_DIR) not in sys.path:
-            sys.path.insert(0, str(LAUNCHER_DIR))
+        _prefer_on_disk_modules()
         from modules.iv_canvas_main import run as _run_iv_canvas
 
         raise SystemExit(_run_iv_canvas(sys.argv[1:]))
     if "--overlay-spinner" in sys.argv:
-        if LAUNCHER_DIR.as_posix() not in sys.path and str(LAUNCHER_DIR) not in sys.path:
-            sys.path.insert(0, str(LAUNCHER_DIR))
+        _prefer_on_disk_modules()
         from modules.overlay_spinner_main import run as _run_overlay_spinner
 
         raise SystemExit(_run_overlay_spinner(sys.argv[1:]))
     if "--helper" in sys.argv:
-        if LAUNCHER_DIR.as_posix() not in sys.path and str(LAUNCHER_DIR) not in sys.path:
-            sys.path.insert(0, str(LAUNCHER_DIR))
+        _prefer_on_disk_modules()
         from modules.helper_main import run as _run_helper
 
         raise SystemExit(_run_helper(sys.argv[1:]))

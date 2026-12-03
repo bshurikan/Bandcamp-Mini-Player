@@ -3,7 +3,7 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 echo ========================================
-echo Building Beni's Bandcamp Player Launcher
+echo Building Bandcamp Mini Player Launcher
 echo ========================================
 echo.
 

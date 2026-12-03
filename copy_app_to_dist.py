@@ -75,6 +75,31 @@ def _prune_pycache_roots(root: Path) -> int:
     return removed
 
 
+# Critical modules that must exist in dist or frozen launch fails early.
+_REQUIRED_DIST_FILES = (
+    "bandcamp_pl_gui.py",
+    "modules/__init__.py",
+    "modules/qt_compat.py",
+    "modules/app_constants.py",
+    "modules/player_window.py",
+    "modules/following_digest.py",
+    "modules/overlay_spinner_main.py",
+    "modules/helper_main.py",
+    "Launch_Safe_Mode.bat",
+    "EULA.txt",
+)
+
+
+def _verify_dist_sanity() -> None:
+    missing = [rel for rel in _REQUIRED_DIST_FILES if not (DIST_DIR / rel).is_file()]
+    if missing:
+        print("Error: dist sanity check failed — missing:", file=sys.stderr)
+        for rel in missing:
+            print(f"  - {rel}", file=sys.stderr)
+        sys.exit(1)
+    print(f"Dist sanity OK ({len(_REQUIRED_DIST_FILES)} required files present).")
+
+
 def main():
     if not (APP_ROOT / "launcher.spec").exists():
         print("Error: Run this script from the directory that contains launcher.spec", file=sys.stderr)
@@ -149,6 +174,7 @@ def main():
             file=sys.stderr,
         )
 
+    _verify_dist_sanity()
     print("Done. App files are in dist/Beni's Bandcamp Player/ (exe root).")
     return 0
 
