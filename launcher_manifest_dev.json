@@ -3,7 +3,7 @@
   "release_date": "2026-12-03",
   "release_url": "https://github.com/bshurikan/Bandcamp-Mini-Player/releases/tag/v4.2.1",
   "update_package_url": "https://github.com/bshurikan/Bandcamp-Mini-Player/releases/download/v4.2.1/BandcampMiniPlayer-4.2.1-Update.zip",
-  "update_package_sha256": "e2b5c104bc4bbc727a0b4f8a651e3eaf169b3f48e8cd36e7a6b4f8f52d411d17",
+  "update_package_sha256": "4fa61aa442e3fc8594ab491ffb9adcfa43bef987866774377f53e43ca7e600d4",
   "notes": [
     "v4.2.1 — Following Digest, album-nav/theme/idle performance, open-source Bandcamp Mini Player rebrand, and Client Challenge reliability fixes.",
     "Following Digest — modeless popup for new releases from artists and labels you follow (Preview / Add / Wishlist), plus a refreshable dig playlist. Show on startup is on by default; untick to opt out.",

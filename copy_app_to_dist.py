@@ -75,6 +75,77 @@ def _prune_pycache_roots(root: Path) -> int:
     return removed
 
 
+# Runtime junk that appears if someone launches the dist exe in-place (smoke tests).
+# Never ship these — they overwrite real user installs via Setup / Update ZIP.
+_RUNTIME_DIR_NAMES = frozenset({
+    "Playlists",
+    "~Playlists",
+    "Backups",
+    "~Backups",
+    "Logs",
+    "cover_art",
+    "thumbnails",
+    "artist_thumbs",
+    "artist_bio",
+    "webengine_storage",
+    "__pycache__",
+})
+_RUNTIME_EXACT_FILES = frozenset({
+    "settings.json",
+    "~settings.json",
+    "launcher_settings.json",
+    "update_status.json",
+    "update_download_flag.json",
+    "results.sqlite",
+    "results.sqlite-wal",
+    "results.sqlite-shm",
+    "bandcamp_session.json",
+    "album_theme_cache.json",
+    "tralbum_ids_cache.json",
+    "bandcamp_vanity_redirect_cache.json",
+    ".library_index_cache.json",
+    "instance.lock",
+})
+_RUNTIME_NAME_PREFIXES = (
+    "settings.json.",
+    "bandcamp_session",
+    ".facet_index_",
+)
+_RUNTIME_NAME_SUFFIXES = (
+    ".lock",
+)
+
+
+def scrub_runtime_user_data(root: Path | None = None) -> int:
+    """Delete runtime settings/session/cache from a dist tree. Safe to call anytime."""
+    target = root or DIST_DIR
+    if not target.is_dir():
+        return 0
+    removed = 0
+    for child in list(target.iterdir()):
+        name = child.name
+        if child.is_dir() and name in _RUNTIME_DIR_NAMES:
+            shutil.rmtree(child, ignore_errors=True)
+            removed += 1
+            print(f"Scrubbed runtime dir: {name}/")
+            continue
+        if not child.is_file():
+            continue
+        drop = (
+            name in _RUNTIME_EXACT_FILES
+            or any(name.startswith(p) for p in _RUNTIME_NAME_PREFIXES)
+            or any(name.endswith(s) for s in _RUNTIME_NAME_SUFFIXES)
+        )
+        if drop:
+            try:
+                child.unlink()
+                removed += 1
+                print(f"Scrubbed runtime file: {name}")
+            except OSError as exc:
+                print(f"Warning: could not scrub {name}: {exc}", file=sys.stderr)
+    return removed
+
+
 # Critical modules that must exist in dist or frozen launch fails early.
 _REQUIRED_DIST_FILES = (
     "bandcamp_pl_gui.py",
@@ -126,6 +197,10 @@ def main():
     pruned = _prune_pycache_roots(DIST_DIR)
     if pruned:
         print(f"Pruned {pruned} __pycache__ folder(s) from dist.")
+
+    scrubbed = scrub_runtime_user_data(DIST_DIR)
+    if scrubbed:
+        print(f"Scrubbed {scrubbed} runtime user-data item(s) from dist.")
 
     # AHK helper uses TraySetIcon(Logo/hotkeys.ico). If missing, reuse Logo/icon-hotkeys.ico.
     logo_dst = DIST_DIR / "Logo"

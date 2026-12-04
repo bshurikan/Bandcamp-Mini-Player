@@ -70,10 +70,10 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Name: "safemodedesktopicon"; Description: "Create a desktop shortcut for Safe Mode for {#MyAppName}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-; Entire PyInstaller onedir output (exe + _internal + app files copied by copy_app_to_dist.py)
-Source: "{#DistDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-; NOTE: Runtime user files (settings.json, Playlists\, Logs\, etc.) are not in the dist build.
-; They remain in {app} across upgrades because Inno only overwrites packaged files.
+; Entire PyInstaller onedir output (exe + _internal + app files copied by copy_app_to_dist.py).
+; Excludes runtime files that appear if the dist exe was launched in-place during smoke tests.
+Source: "{#DistDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "settings.json,~settings.json,settings.json.*,launcher_settings.json,update_status.json,update_download_flag.json,bandcamp_session.json,bandcamp_session*.json,results.sqlite,results.sqlite-*,album_theme_cache.json,tralbum_ids_cache.json,bandcamp_vanity_redirect_cache.json,.library_index_cache.json,.facet_index_*,instance.lock,*.lock,Playlists,Playlists\*,~Playlists,~Playlists\*,Backups,Backups\*,~Backups,~Backups\*,Logs,Logs\*,cover_art,cover_art\*,thumbnails,thumbnails\*,artist_thumbs,artist_thumbs\*,artist_bio,artist_bio\*,webengine_storage,webengine_storage\*"
+; Runtime user files remain in {app} across upgrades because Inno only overwrites packaged files.
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: startmenu

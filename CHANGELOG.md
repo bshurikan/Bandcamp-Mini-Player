@@ -66,6 +66,7 @@ Album navigation, Digest Preview, and idle/startup work got a focused pass after
 ### Distribution
 - Packaging stamps **4.2.1** (app `__version__`, Inno Setup → `BandcampMiniPlayer-Setup-4.2.1`, PE version resources, `launcher_manifest.json`).
 - **Installer branding:** wizard / Start Menu / desktop shortcuts / uninstall UI use **Bandcamp Mini Player**; Setup filename is `BandcampMiniPlayer-Setup-4.2.1.exe`. Packaged launcher exe basename remains `Beni's Bandcamp Player.exe` this release (matches existing installs). `AppId` unchanged; `UsePreviousAppDir=yes` so upgrades keep the prior install folder.
+- **Packaging hygiene:** `copy_app_to_dist` scrubs runtime user data (`settings.json`, session, Playlists, Logs, caches, etc.) from dist before Setup/Update ZIP; Inno also excludes those names so in-place smoke tests cannot overwrite installs.
 - **New launcher build required** (version stamp + update manifest URLs/SHA for in-app updates).
 - In-app Update ZIP: `BandcampMiniPlayer-4.2.1-Update.zip` (full replace over the app folder; settings/playlists preserved). Public update channel stays release-page-only until publish (`update_package_url` empty on main).
 
