@@ -1,18 +1,18 @@
 {
-  "version": "4.2.0",
-  "release_date": "2026-11-22",
-  "release_url": "https://github.com/bshurikan/Bandcamp-Mini-Player/releases/tag/v4.2.0",
-  "update_package_url": "",
-  "update_package_sha256": "",
+  "version": "4.2.1",
+  "release_date": "2026-12-05",
+  "release_url": "https://github.com/bshurikan/Bandcamp-Mini-Player/releases/tag/v4.2.1",
+  "update_package_url": "https://github.com/bshurikan/Bandcamp-Mini-Player/releases/download/v4.2.1/BandcampMiniPlayer-4.2.1-Update.zip",
+  "update_package_sha256": "00efd0c9653d27f4d71901ff231713cbdaccad2665912625f0a7f984a3a0c780",
   "notes": [
-    "A complete overhaul delivering faster playback, a lighter footprint, and a smoother experience than ever before.",
-    "Important: Manual update required - Due to significant architectural changes, please download the latest Setup and reinstall, or extract the Portable/Update ZIP to the app root. Your settings, playlists, and library will be preserved. Future updates can use the in-app updater again.",
-    "Native Playback - Albums now play through a native playback engine instead of embedding Bandcamp's page player. Enjoy faster startup, reduced memory usage, and a much more responsive experience.",
-    "Lightweight Bandcamp Integration - WebEngine is now reserved exclusively for Bandcamp sign-in. Wishlist, follow, and account-state operations use lightweight HTTP requests with a Windows session file.",
-    "Silky-Smooth Loading Spinner - A dedicated spinner process keeps animations fluid during startup, URL loading, shutdown, and Settings theme application, even when the main UI is busy.",
-    "Album Themes from Cover Art - Album themes now generate colours directly from the cover art, bypassing Bandcamp's increasingly restrictive page-palette extraction. Includes Dark and Light adaptation options.",
-    "UI & Design Refresh - Refined controls, clearer now-playing rows, softer styling, an improved progress knob, and updated album-themed window chrome.",
-    "Quality of Life - Improved startup and shutdown, streamlined Advanced settings, and various refinements to login/logout handling and loading overlays.",
-    "Thanks - Special thanks to everyone who tested early builds, reported bugs, and provided feedback throughout development. Your contributions helped make this release possible!"
+    "v4.2.1 - Following Digest, Nested Album Tracks, major performance improvements, and the open-source Bandcamp Mini Player rebrand.",
+    "Following Digest - Discover new releases from artists and labels you follow in a modeless popup. Preview, Add, or Wishlist releases, with a refreshable New from Following playlist. Show on startup is enabled by default.",
+    "Nested Album Tracks - Expand albums directly in the Albums tab to browse and play individual tracks without leaving your library. Includes a new Show Playing Album Tracks in List option.",
+    "Performance - Faster album navigation and loading, streamlined theme updates, reduced background processing, snappier Digest previews, and smoother scrolling and window dragging.",
+    "Open Source (MIT) - Bandcamp Mini Player is now open source on GitHub. Existing AppData folders migrate automatically; the interface uses the new name while the packaged exe retains its existing filename for seamless upgrades.",
+    "Client Challenge - Improved reliability for native metadata, stream, and fan/wishlist requests using pinned Chrome TLS profiles, resolving challenge-related playback failures and false login-expired states.",
+    "Native Playback - Fixed an autoplay race that could leave buffered albums silent. Rate-limited track resolution now retries once and displays a clear notification.",
+    "Playlist & Interface - Added Sort Album List, refined hover and selection styling, improved Digest caching and wishlist persistence, and fixed album nesting and playlist scroll-position issues.",
+    "Update - Run Setup or extract the Update ZIP over your existing app folder. Settings, playlists, and library are preserved. Existing 4.2.0 installs can use the in-app updater once this release is published."
   ]
 }
