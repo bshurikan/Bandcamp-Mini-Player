@@ -197,8 +197,15 @@ def collect_following_feed_releases(
     normalize_url: Optional[Callable[[str], Optional[str]]] = None,
     should_cancel: Optional[Callable[[], bool]] = None,
     progress: Optional[Callable[[str], None]] = None,
+    on_page: Optional[Callable[[list[FeedRelease]], None]] = None,
 ) -> tuple[list[FeedRelease], str]:
     """Fetch new-release stories from the fan feed (newest first).
+
+    ``stop_at_norm_urls`` stops paging when a known release appears (newest-first
+    feed) so callers can skip re-downloading titles already in cache.
+
+    ``on_page`` is invoked with the cumulative new-release list after each page
+    (and when the limit is hit) for progressive UI updates.
 
     Returns ``(releases, stop_reason)`` where ``stop_reason`` is one of
     ``ok``, ``cancelled``, ``limit``, ``anchor``, ``exhausted``.
@@ -218,6 +225,14 @@ def collect_following_feed_releases(
             except Exception:
                 return None
         return _normalize_release_url(u).lower() or None
+
+    def _emit_page() -> None:
+        if on_page is None:
+            return
+        try:
+            on_page(list(out))
+        except Exception:
+            logger.debug("feed on_page callback failed", exc_info=True)
 
     resolved_fan_id = int(fan_id) if fan_id else 0
     if not resolved_fan_id:
@@ -242,6 +257,7 @@ def collect_following_feed_releases(
 
         hit_anchor = False
         page_dates: list[int] = []
+        page_added = 0
         for entry in entries:
             if should_cancel():
                 return out, "cancelled"
@@ -260,8 +276,13 @@ def collect_following_feed_releases(
                 continue
             seen.add(key)
             out.append(rel)
+            page_added += 1
             if len(out) >= max_releases:
+                _emit_page()
                 return out, "limit"
+
+        if page_added:
+            _emit_page()
 
         if hit_anchor:
             return out, "anchor"
@@ -409,9 +430,16 @@ def update_digest_wishlist_map(app_root: Any, updates: dict[str, bool]) -> None:
 
 
 def load_digest_cache(
-    app_root: Any, *, max_age_sec: float = DIGEST_CACHE_TTL_SEC
+    app_root: Any,
+    *,
+    max_age_sec: float = DIGEST_CACHE_TTL_SEC,
+    allow_stale: bool = False,
 ) -> Optional[tuple[list[FeedRelease], float]]:
-    """Return ``(releases, saved_at)`` if the cache is fresh; else None."""
+    """Return ``(releases, saved_at)`` if the cache is usable; else None.
+
+    When ``allow_stale`` is True, age is ignored so the UI can show the last
+    known list immediately while a background refresh runs.
+    """
     data = _read_digest_cache_dict(app_root)
     if not data:
         return None
@@ -421,7 +449,9 @@ def load_digest_cache(
         age = time.time() - saved_at_f
     except (TypeError, ValueError):
         return None
-    if age < 0 or age > float(max_age_sec):
+    if age < 0:
+        return None
+    if not allow_stale and age > float(max_age_sec):
         return None
     rows = data.get("releases")
     if not isinstance(rows, list) or not rows:
@@ -430,6 +460,32 @@ def load_digest_cache(
     if not releases:
         return None
     return releases, saved_at_f
+
+
+def load_digest_cache_fan_id(app_root: Any) -> Optional[int]:
+    """Return a previously saved fan_id from the digest cache, if any."""
+    data = _read_digest_cache_dict(app_root)
+    return _coerce_int(data.get("fan_id")) if data else None
+
+
+def merge_digest_releases(
+    newer: list[FeedRelease],
+    baseline: list[FeedRelease],
+    *,
+    limit: int = DIGEST_DEFAULT_LIMIT,
+) -> list[FeedRelease]:
+    """Prepend newly fetched releases onto a cached baseline (URL-deduped)."""
+    out: list[FeedRelease] = []
+    seen: set[str] = set()
+    for rel in list(newer or []) + list(baseline or []):
+        key = _normalize_release_url(rel.url).lower()
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        out.append(rel)
+        if len(out) >= max(1, int(limit or DIGEST_DEFAULT_LIMIT)):
+            break
+    return out
 
 
 def save_digest_cache(app_root: Any, releases: list[FeedRelease], *, fan_id: Optional[int] = None) -> None:

@@ -78,7 +78,9 @@ from modules.native.feed import (
     collect_following_feed_releases,
     digest_release_kind_label,
     load_digest_cache,
+    load_digest_cache_fan_id,
     load_digest_wishlist_map,
+    merge_digest_releases,
     resolve_fan_id,
     save_digest_cache,
     update_digest_wishlist_map,
@@ -291,14 +293,24 @@ def _cookie_header_from_window(win) -> Optional[str]:
 
 class _DigestFetchWorker(QThread):
     progress = Signal(str)
-    finished_ok = Signal(object)  # list[FeedRelease]
+    page_ready = Signal(object)  # cumulative NEW releases so far (list[FeedRelease])
+    finished_ok = Signal(object, str)  # list[FeedRelease], stop_reason
     failed = Signal(str)
 
-    def __init__(self, cookie_header: str, fan_id: Optional[int], limit: int, parent=None):
+    def __init__(
+        self,
+        cookie_header: str,
+        fan_id: Optional[int],
+        limit: int,
+        parent=None,
+        *,
+        stop_at_norm_urls: Optional[set] = None,
+    ):
         super().__init__(parent)
         self._header = cookie_header
         self._fan_id = fan_id
         self._limit = limit
+        self._stop_at = {u for u in (stop_at_norm_urls or set()) if u}
         self._cancel = threading.Event()
 
     def request_cancel(self) -> None:
@@ -306,15 +318,17 @@ class _DigestFetchWorker(QThread):
 
     def run(self) -> None:
         try:
-            releases, _reason = collect_following_feed_releases(
+            releases, reason = collect_following_feed_releases(
                 self._header,
                 fan_id=self._fan_id,
                 max_releases=self._limit,
                 max_pages=6,
+                stop_at_norm_urls=self._stop_at or None,
                 should_cancel=self._cancel.is_set,
                 progress=lambda m: self.progress.emit(m),
+                on_page=lambda partial: self.page_ready.emit(list(partial or [])),
             )
-            self.finished_ok.emit(releases)
+            self.finished_ok.emit(list(releases or []), str(reason or "ok"))
         except FeedFetchError as e:
             self.failed.emit(str(e))
         except Exception as e:
@@ -1645,28 +1659,47 @@ class FollowingDigestDialog(QDialog):
             self._show_signed_out_empty()
             return
 
-        if not force_refresh:
-            cached = load_digest_cache(app_root, max_age_sec=self._cache_max_age)
-            if cached:
-                releases, saved_at = cached
-                # Keep spinner up while rows are built (avoids slatted layout flash).
-                self._set_busy(True)
-                self._show_loading_overlay("Loading...")
-                self._populate(releases, from_cache=True, as_of=saved_at)
-                return
+        # Always paint last-known list first when present (even if stale) so open
+        # feels instant; then refresh in the background and stop at known URLs.
+        cached = load_digest_cache(
+            app_root,
+            max_age_sec=self._cache_max_age,
+            allow_stale=True,
+        )
+        baseline: list[FeedRelease] = []
+        cached_as_of: Optional[float] = None
+        if cached:
+            baseline, cached_as_of = cached
+            self._populate(
+                baseline,
+                from_cache=True,
+                as_of=cached_as_of,
+                quiet=True,
+                status_suffix=" · checking for updates…",
+            )
+            # Fresh cache + not an explicit Refresh: still do a cheap anchor check
+            # (usually one page) unless caller forced a full-feeling refresh.
+        elif not force_refresh:
+            # No cache: keep the spinner until the first page arrives.
+            self._set_busy(True)
+            self.status_lab.setText("Fetching new releases…")
+            self._show_loading_overlay("Loading...")
+            self._blank_well()
 
-        self._set_busy(True)
-        self.status_lab.setText("Fetching new releases…")
-        # Cover first, then blank under the cover — avoids empty-well / geometry glitch flash.
-        self._show_loading_overlay("Loading...")
-        self._blank_well()
-        fan_id = None
-        try:
-            fan_id = resolve_fan_id(header)
-        except Exception as e:
-            self.status_lab.setText(f"Could not verify account: {e}")
-            self._set_busy(False)
-            return
+        fan_id = load_digest_cache_fan_id(app_root)
+        if not fan_id:
+            try:
+                fan_id = resolve_fan_id(header)
+            except Exception as e:
+                if baseline:
+                    self.status_lab.setText(
+                        f"{len(baseline)} release(s) (cached) · could not refresh: {e}"
+                    )
+                    self._set_busy(False)
+                    return
+                self.status_lab.setText(f"Could not verify account: {e}")
+                self._set_busy(False)
+                return
 
         if self._worker is not None and self._worker.isRunning():
             try:
@@ -1674,26 +1707,94 @@ class FollowingDigestDialog(QDialog):
             except Exception:
                 pass
 
-        worker = _DigestFetchWorker(header, fan_id, DIGEST_DEFAULT_LIMIT, parent=self)
-        self._worker = worker
+        stop_at = set()
+        for rel in baseline:
+            key = (rel.url or "").strip().split("#")[0].split("?")[0].rstrip("/").lower()
+            if key:
+                stop_at.add(key)
 
-        def _on_ok(releases):
+        worker = _DigestFetchWorker(
+            header,
+            fan_id,
+            DIGEST_DEFAULT_LIMIT,
+            parent=self,
+            stop_at_norm_urls=stop_at or None,
+        )
+        self._worker = worker
+        self._digest_fetch_baseline = list(baseline)
+        self._digest_fetch_had_cache = bool(baseline)
+        self._digest_fetch_shown_progressive = False
+
+        def _on_page(partial):
+            new_list = list(partial or [])
+            if self._digest_fetch_had_cache:
+                if new_list:
+                    self.status_lab.setText(
+                        f"{len(self._digest_fetch_baseline)} release(s) (cached) · "
+                        f"{len(new_list)} new found…"
+                    )
+                return
+            # Cold start: paint pages as they arrive.
+            self._populate(
+                new_list,
+                from_cache=False,
+                as_of=time.time(),
+                quiet=self._digest_fetch_shown_progressive,
+                status_suffix=" · loading more…",
+            )
+            self._digest_fetch_shown_progressive = True
+
+        def _on_ok(releases, reason: str = "ok"):
             as_of = time.time()
+            newer = list(releases or [])
+            baseline_now = list(getattr(self, "_digest_fetch_baseline", []) or [])
+            if baseline_now:
+                merged = merge_digest_releases(
+                    newer, baseline_now, limit=DIGEST_DEFAULT_LIMIT
+                )
+            else:
+                merged = merge_digest_releases(newer, [], limit=DIGEST_DEFAULT_LIMIT)
             try:
-                save_digest_cache(app_root, releases, fan_id=fan_id)
+                save_digest_cache(app_root, merged, fan_id=fan_id)
             except Exception:
                 pass
-            # Build rows under the spinner; _populate reveals when layout is settled.
-            self._populate(list(releases or []), from_cache=False, as_of=as_of)
+            new_count = len(newer)
+            if baseline_now and new_count == 0:
+                suffix = " · up to date"
+            elif baseline_now and new_count:
+                suffix = f" · {new_count} new"
+            elif reason == "anchor":
+                suffix = ""
+            else:
+                suffix = ""
+            self._populate(
+                merged,
+                from_cache=False,
+                as_of=as_of,
+                quiet=bool(baseline_now) or self._digest_fetch_shown_progressive,
+                status_suffix=suffix,
+            )
 
         def _on_fail(msg: str):
             if "not signed in" in str(msg).lower():
                 self._show_signed_out_empty()
                 return
+            if getattr(self, "_digest_fetch_had_cache", False):
+                n = len(getattr(self, "_digest_fetch_baseline", []) or [])
+                self.status_lab.setText(
+                    f"{n} release(s) (cached) · refresh failed: {msg}"
+                )
+                self._set_busy(False)
+                return
             self.status_lab.setText(str(msg) or "Could not load following feed.")
             self._set_busy(False)
 
-        worker.progress.connect(lambda m: self.status_lab.setText(m))
+        worker.progress.connect(
+            lambda m: self.status_lab.setText(m)
+            if not getattr(self, "_digest_fetch_had_cache", False)
+            else None
+        )
+        worker.page_ready.connect(_on_page)
         worker.finished_ok.connect(_on_ok)
         worker.failed.connect(_on_fail)
         worker.start()
@@ -1720,15 +1821,22 @@ class FollowingDigestDialog(QDialog):
         *,
         from_cache: bool,
         as_of: Optional[float] = None,
+        quiet: bool = False,
+        status_suffix: str = "",
     ) -> None:
-        """Build digest rows under the loading overlay, then reveal in one shot."""
+        """Build digest rows; optionally under the loading overlay, then reveal.
+
+        ``quiet`` skips the spinner / blank-well path so cache-first and progressive
+        updates can refresh the list without flashing Loading…
+        """
         host = getattr(self, "list_host", None)
         scroll = getattr(self, "scroll", None)
-        # Keep spinner covering the well; freeze list paints so rows don't appear one-by-one.
-        try:
-            self._show_loading_overlay("Loading...")
-        except Exception:
-            pass
+        if not quiet:
+            # Keep spinner covering the well; freeze list paints so rows don't appear one-by-one.
+            try:
+                self._show_loading_overlay("Loading...")
+            except Exception:
+                pass
         updates = []
         for w in (host, scroll):
             if w is None:
@@ -1756,6 +1864,8 @@ class FollowingDigestDialog(QDialog):
                     status = f"{len(releases)} new release(s)"
                     if from_cache:
                         status += " (cached)"
+                if status_suffix:
+                    status += status_suffix
                 self.status_lab.setText(status)
                 win = self.parent_window
                 for rel in releases:
@@ -1790,9 +1900,13 @@ class FollowingDigestDialog(QDialog):
                     ov.raise_()
             except Exception:
                 pass
-        # One/two ticks later: first paint is complete rows, then drop the spinner.
-        QTimer.singleShot(0, self._reveal_populated_list)
-        QTimer.singleShot(50, self._reveal_populated_list)
+        if quiet:
+            self._set_busy(False)
+            QTimer.singleShot(0, self._clear_incidental_open_focus)
+        else:
+            # One/two ticks later: first paint is complete rows, then drop the spinner.
+            QTimer.singleShot(0, self._reveal_populated_list)
+            QTimer.singleShot(50, self._reveal_populated_list)
 
     def _cover_cache_path(self, cover_url: str) -> Path:
         digest = hashlib.sha1(cover_url.encode("utf-8", errors="replace")).hexdigest()[:20]
