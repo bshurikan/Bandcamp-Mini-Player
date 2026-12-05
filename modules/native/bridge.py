@@ -93,7 +93,39 @@ class NativePlaybackBridge(QObject):
             except Exception:
                 pass
         entry = w._release_metadata_fetch_blocking(url, timeout=20.0)
-        return (entry or {}).get("tralbum")
+        tralbum = (entry or {}).get("tralbum") if entry else None
+        if tralbum:
+            return tralbum
+        # Digest/helper can trip the shared Bandcamp budget; wait briefly and retry once so a
+        # user click (e.g. Touched — Conduit) isn't a hard "No playable data" miss.
+        try:
+            from modules.bandcamp_tralbum_prefetch import (
+                bandcamp_rate_limit_remaining_sec,
+                bandcamp_rate_limited,
+            )
+
+            if bandcamp_rate_limited():
+                rem = float(bandcamp_rate_limit_remaining_sec() or 0.0)
+                wait_s = max(0.5, min(8.0, rem if rem > 0 else 1.5))
+                logger.info(
+                    "[Native] rate-limited during resolve; retrying %s in %.1fs",
+                    url[:80],
+                    wait_s,
+                )
+                time.sleep(wait_s)
+                entry = w._release_metadata_fetch_blocking(url, timeout=20.0)
+                tralbum = (entry or {}).get("tralbum") if entry else None
+                if tralbum:
+                    return tralbum
+                rem2 = int(max(1.0, bandcamp_rate_limit_remaining_sec() or 1.0))
+                raise RuntimeError(
+                    f"Bandcamp rate-limited — retry in ~{rem2}s (not a Client Challenge)"
+                )
+        except RuntimeError:
+            raise
+        except Exception:
+            pass
+        return None
 
     # ------------------------------------------------------------------ navigation
 

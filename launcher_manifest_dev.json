@@ -1,6 +1,6 @@
 {
   "version": "4.2.1",
-  "release_date": "2026-12-03",
+  "release_date": "2026-12-05",
   "release_url": "https://github.com/bshurikan/Bandcamp-Mini-Player/releases/tag/v4.2.1",
   "update_package_url": "https://github.com/bshurikan/Bandcamp-Mini-Player/releases/download/v4.2.1/BandcampMiniPlayer-4.2.1-Update.zip",
   "update_package_sha256": "b332d0401a25fe645086af4c1f26695a6018fe424c845f60f010094f9094f3c6",
@@ -10,6 +10,7 @@
     "Performance — two-phase album theme, less QSS thrash, deferred facet work, leaner search-off idle, snappier Digest Preview loads, and a glued off-process spinner while dragging.",
     "Open source (MIT) as Bandcamp Mini Player on GitHub. AppData migrates from the previous product-name folders automatically. UI uses the new name; the packaged exe name is unchanged this release for seamless upgrades.",
     "Client Challenge — native HTTP (metadata, streams, fan/wishlist) uses pinned Chrome TLS profiles so Bandcamp challenge pages no longer break playback or make login look expired.",
+    "Native autoplay — INFO/Helper/.exe startup no longer leaves albums buffered-and-silent (Debug logging had been masking the race); rate-limited resolves retry once with a clear toast.",
     "Playlist nest / house chrome — nested playing-album tracks, Sort Album List, soft-fill hovers, and fewer wrong nests / scroll jumps under Digest Preview.",
     "Update — Setup reinstall or extract the Update ZIP over your app folder. Settings and playlists are preserved. Existing 4.2.0 installs can use the in-app updater once this release is published."
   ]

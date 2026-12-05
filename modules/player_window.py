@@ -3870,10 +3870,12 @@ class PlayerWindow(QMainWindow):
                     self._schedule_fade_in_when_cover_ready(override_url=target)
                     # Native already resolved the release — don't wait on Chromium cover/force_hide
                     # chains (that was a ~2–3s Preview hang after resolve).
-                    # Startup keeps the normal cover/fade path so theme isn't half-applied under an
-                    # early overlay hide (Preview-only fast path).
-                    if self._native_playback_active() and not getattr(self, "_is_startup_load", False):
-                        self._schedule_force_hide_overlay(50)
+                    # Startup keeps the normal cover/fade path for theme (no early force_hide), but
+                    # still arms autoplay: Qt fade_in_page used to return without playing, which left
+                    # albums buffered-and-silent when force_hide raced Digest / late-recovery.
+                    if self._native_playback_active():
+                        if not getattr(self, "_is_startup_load", False):
+                            self._schedule_force_hide_overlay(50)
                         QTimer.singleShot(
                             0,
                             lambda: self._try_execute_overlay_autoplay("idle_complete_native"),
@@ -30131,8 +30133,9 @@ class PlayerWindow(QMainWindow):
                 400,
                 self._helper_prioritize_now_playing,
             )
-        # Qt mode: fade_in_page does not run autoplay; force_hide_overlay runs ~1–2s later. Arm suppression now so the
-        # artist-default track does not toast before our JS selects the resume/first track.
+        # Qt mode: fade_in_page now also runs overlay autoplay (native used to rely only on
+        # force_hide ~1–2s later). Arm suppression now so the artist-default track does not toast
+        # before our resume/first track selection.
         if not for_login:
             try:
                 self._maybe_arm_autoplay_notify_suppression_for_url(url)
@@ -37075,7 +37078,8 @@ class PlayerWindow(QMainWindow):
                 self._set_autoplay_notify_suppression_for_track(plan.track_number)
             elif "auto_play_next_album" in plan.reason:
                 self._set_autoplay_notify_suppression_for_track(1)
-            logger.debug(
+            _ap_log = logger.info if self._native_playback_active() else logger.debug
+            _ap_log(
                 "[LoadPlayback] %s autoplay track=%s (%s)",
                 source,
                 plan.track_number,
@@ -37361,6 +37365,10 @@ class PlayerWindow(QMainWindow):
                 )
             except Exception:
                 pass
+            # Qt widgets path used to return without autoplay and rely on force_hide (~1–2s later).
+            # Native startup often never got a reliable force_hide play kick (Digest wait / late
+            # recovery), leaving a fully buffered release silent. Mirror the webview fade path.
+            self._try_execute_overlay_autoplay("fade_in_hide_overlay")
             return
         
         if not self.web_view or not self.loading_overlay:
@@ -45849,7 +45857,9 @@ class PlayerWindow(QMainWindow):
         if track_number is not None:
             track_number = self._clamp_track_number_for_current_album(track_number)
         self._autoplay_retry_track_number = track_number
-        if getattr(self, '_late_recovery_this_load', False):
+        # Native has no Chromium player to "settle" — the 2.5s delay only helped WebEngine and
+        # caused buffered albums (e.g. Goose live sets) to stay silent through Digest startup.
+        if getattr(self, '_late_recovery_this_load', False) and not self._native_playback_active():
             self._late_recovery_this_load = False
             logger.debug("Autoplay delayed 2.5s (late recovery) so player can settle")
             self._set_play_button_autoplay_pending(True)  # Show play button spinner so user knows we're starting autoplay
@@ -45860,6 +45870,7 @@ class PlayerWindow(QMainWindow):
             self._late_recovery_autoplay_timer.stop()
             self._late_recovery_autoplay_timer.start(2500)
         else:
+            self._late_recovery_this_load = False
             self._run_autoplay_then_schedule_retry(track_number)
     
     def _on_late_recovery_autoplay_timeout(self):

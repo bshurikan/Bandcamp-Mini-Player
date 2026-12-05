@@ -59,6 +59,8 @@ Nested playing-album tracks on the Albums tab, Sort Album List, soft-fill hover/
 - Wrong nest under earlier `/track/` singles; Digest-close collapsing real nest
 - Preview pin-to-top jump; `/track/` ↔ `/album/` nest flash / mid-list scroll
 - Digest covers staying black; purchase-only tracks clickable; autoplay needing WebEngine
+- Native INFO/`.exe` autoplay race (albums buffered but stayed silent; Debug logging had been masking it)
+- Rate-limited native resolve: retry once + clear toast (not “No playable data”)
 - Digest spinner geometry; album numbering with nested tracks open
 
 Full details: see `CHANGELOG.md`.

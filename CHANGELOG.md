@@ -5,7 +5,7 @@ All notable changes to the Bandcamp Player will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [4.2.1] - 2026-12-03
+## [4.2.1] - 2026-12-05
 
 Post-4.2.0 follow-up release: **Following Digest**, a large **album-nav / theme / idle performance** pass, **Client Challenge** hardening for native HTTP, playlist nest / Digest Preview polish, soft-fill house chrome, and open-source / **Bandcamp Mini Player** rebrand.
 
@@ -61,6 +61,8 @@ Album navigation, Digest Preview, and idle/startup work got a focused pass after
 - Following Digest cover art staying black: covers downloaded fine but UI never updated — marshal pixmap apply via Qt signal (not `QTimer` from a plain worker thread).
 - Jump lists / tracklists: purchase-only and placeholder-duration tracks are treated as unplayable (greyed, not clickable), including nano jump list parity with regular.
 - Native autoplay no longer requires a live WebEngine page before starting the planned track (first / resume).
+- **Native startup / INFO / `.exe` autoplay race**: Qt `fade_in_page` and native idle-complete now arm overlay autoplay (instead of relying only on a late `force_hide`), and native skips the Chromium-only 2.5s late-recovery delay — albums no longer buffer silently without playing under Helper/INFO (Debug logging had been masking the race).
+- Native resolve under Digest/helper load: one bounded retry when the shared Bandcamp budget is cooling down, and a clear “rate-limited” toast instead of a misleading **No playable data**.
 - Digest blank-well loading spinner sitting too low / drifting as the dialog layout settled.
 - Playlist album numbering shifting when nested playing-album tracks are open (numbers now skip nested track rows).
 

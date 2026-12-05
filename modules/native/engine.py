@@ -169,8 +169,12 @@ class PlaybackEngine(QObject):
             release = release_from_tralbum(tralbum, url) if tralbum else None
             error = "" if release else "No playable data for this release"
         except Exception as e:  # resolver/network failures must never kill the worker silently
-            logger.debug("[Native] resolve failed for %s: %s", url[:80], e)
-            release, error = None, str(e) or "Could not load release"
+            msg = str(e) or "Could not load release"
+            if "rate-limited" in msg.lower():
+                logger.warning("[Native] resolve deferred for %s: %s", url[:80], msg)
+            else:
+                logger.debug("[Native] resolve failed for %s: %s", url[:80], e)
+            release, error = None, msg
         self._resolvedSig.emit(gen, release, url, error)
 
     def _on_resolved(self, gen: int, release: Optional[Release], url: str, error: str) -> None:
