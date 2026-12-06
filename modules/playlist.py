@@ -15421,6 +15421,7 @@ class PlaylistSidebar(QWidget):
                 continue
 
         # Ensure a single "Previewing" header sits directly above the preview album.
+        # If layout is already correct, leave items alone (avoids header flash on reapply).
         if has_preview and preview_row is not None:
             try:
                 prow = lw.row(preview_row)
@@ -15431,6 +15432,7 @@ class PlaylistSidebar(QWidget):
                 prev = lw.item(prow - 1)
                 if self._playlist_list_item_is_digest_preview_header_row(prev):
                     header = prev
+            chrome_changed = False
             if header is None and prow >= 0:
                 header = QListWidgetItem("Previewing")
                 header.setData(PLAYLIST_DIGEST_PREVIEW_HEADER_ROLE, True)
@@ -15442,6 +15444,7 @@ class PlaylistSidebar(QWidget):
                 except Exception:
                     pass
                 lw.insertItem(prow, header)
+                chrome_changed = True
             # Drop any duplicate / orphan headers.
             for i in range(lw.count() - 1, -1, -1):
                 it = lw.item(i)
@@ -15450,6 +15453,10 @@ class PlaylistSidebar(QWidget):
                 if header is not None and it is header:
                     continue
                 lw.takeItem(i)
+                chrome_changed = True
+            if not chrome_changed and header is not None:
+                # Already [header][preview] — skip separator rewrite churn when unchanged.
+                pass
         else:
             for i in range(lw.count() - 1, -1, -1):
                 it = lw.item(i)
@@ -15569,6 +15576,27 @@ class PlaylistSidebar(QWidget):
             except Exception:
                 logger.debug("resync inline tracks after clearing digest preview failed", exc_info=True)
 
+    def _digest_preview_section_is_stable(self, preview_item, *, url_key: str = "") -> bool:
+        """True when Previewing header + preview album are already correctly placed at top."""
+        lw = getattr(self, "list_widget", None)
+        if lw is None or preview_item is None:
+            return False
+        try:
+            prow = lw.row(preview_item)
+        except RuntimeError:
+            return False
+        if prow < 0:
+            return False
+        # Expected layout: [Previewing header][preview album][…] at the top.
+        if prow == 1:
+            prev = lw.item(0)
+            if self._playlist_list_item_is_digest_preview_header_row(prev):
+                return True
+        if prow == 0:
+            # Header missing — chrome will insert it; still treat as "almost stable".
+            return False
+        return False
+
     def ensure_digest_preview_album_row(
         self,
         url: str,
@@ -15576,11 +15604,14 @@ class PlaylistSidebar(QWidget):
         display_text: str | None = None,
         thumbnail_path: str | None = None,
     ):
-        """Show / move nested tracks for a digest Preview under this album.
+        """Show nested tracks under an ephemeral Digest Preview section at the top.
 
-        If the album is already a real queue row, nest there and drop any ephemeral preview
-        row. Otherwise keep a single unsaved preview row in its own unnumbered section
-        (search-style divider above the first real playlist album).
+        Always uses a temporary unsaved Preview row + "Previewing" header — even when the
+        same release is already a real queue row — so Dig Preview / restart hydrate keep a
+        distinct Preview section. Add / navigate-away clear this via clear_digest_preview_*.
+
+        When the section is already correct for ``url``, this is a no-op aside from label /
+        highlight updates — avoids header flash from take/insert + chrome recreate.
         """
         url = _coerce_bandcamp_url_string(url) or (url or "").strip()
         if not url:
@@ -15599,7 +15630,14 @@ class PlaylistSidebar(QWidget):
         if not key:
             return None
 
-        existing_real = None
+        def _preview_label(raw: str | None) -> str:
+            label = (raw or "").strip() or url
+            if label.lower().startswith("preview ·"):
+                label = label[9:].strip() or url
+            elif label.lower().startswith("preview:"):
+                label = label[8:].strip() or url
+            return label
+
         existing_preview = None
         for i in range(lw.count()):
             it = lw.item(i)
@@ -15610,6 +15648,8 @@ class PlaylistSidebar(QWidget):
                     continue
             except RuntimeError:
                 continue
+            if not self._playlist_list_item_is_digest_preview_row(it):
+                continue
             item_url = _coerce_bandcamp_url_string(it.data(Qt.ItemDataRole.UserRole))
             if not item_url:
                 continue
@@ -15618,31 +15658,57 @@ class PlaylistSidebar(QWidget):
             except Exception:
                 resolved = item_url
             item_key = pm.get_normalized_url_for_match(resolved) if pm else ""
-            if not item_key or item_key != key:
-                continue
-            if self._playlist_list_item_is_digest_preview_row(it):
+            if item_key and item_key == key:
                 existing_preview = it
-            elif self._playlist_list_item_is_navigable_queue_row(it):
-                existing_real = it
                 break
 
-        # Preview is a deliberate top section — do not pin the previous queue album
-        # viewport afterward (that scrolled Preview + nested tracks off-screen).
-        target = existing_real or existing_preview
         # Always show nested tracks for Preview even if the user had collapsed them.
         self._inline_playing_tracks_expanded = True
+
+        # Stable path: same Preview URL already under its header — don't tear the section down.
+        if existing_preview is not None and self._digest_preview_section_is_stable(
+            existing_preview, url_key=key
+        ):
+            target = existing_preview
+            if display_text:
+                try:
+                    label = _preview_label(display_text)
+                    if label and target.text() != label:
+                        target.setText(label)
+                except RuntimeError:
+                    pass
+            if thumbnail_path:
+                try:
+                    target.setData(Qt.ItemDataRole.UserRole + 4, thumbnail_path)
+                except RuntimeError:
+                    pass
+            # Soft highlight only — skip set_current_item rebuild / scroll thrash.
+            try:
+                if getattr(self, "current_item", None) is not target:
+                    if getattr(self, "current_item", None) is not None:
+                        try:
+                            self.current_item.setData(Qt.ItemDataRole.UserRole + 1, False)
+                        except RuntimeError:
+                            pass
+                    target.setData(Qt.ItemDataRole.UserRole + 1, True)
+                    self.current_item = target
+            except RuntimeError:
+                pass
+            try:
+                self._sync_inline_playing_tracks()
+            except Exception:
+                logger.debug("digest preview stable sync failed", exc_info=True)
+            return target
+
+        target = None
         state = self._begin_inline_tracks_list_mutation()
         try:
-            # Keep at most one digest-preview row, and only when there is no real queue row.
+            # Keep at most one digest-preview row (reuse same-URL row; drop others).
             for i in range(lw.count() - 1, -1, -1):
                 it = lw.item(i)
                 if not self._playlist_list_item_is_digest_preview_row(it):
                     continue
-                keep = (
-                    existing_real is None
-                    and existing_preview is not None
-                    and it is existing_preview
-                )
+                keep = existing_preview is not None and it is existing_preview
                 if keep:
                     continue
                 try:
@@ -15652,18 +15718,15 @@ class PlaylistSidebar(QWidget):
                     pass
                 lw.takeItem(i)
 
-            if existing_real is not None:
-                target = existing_real
-            elif existing_preview is not None and lw.row(existing_preview) >= 0:
+            if existing_preview is not None and lw.row(existing_preview) >= 0:
                 target = existing_preview
+                try:
+                    target.setData(Qt.ItemDataRole.UserRole, url)
+                except RuntimeError:
+                    pass
                 if display_text:
                     try:
-                        label = str(display_text).strip()
-                        # Drop legacy "Preview ·" prefix — the section header covers that.
-                        if label.lower().startswith("preview ·"):
-                            label = label[9:].strip()
-                        elif label.lower().startswith("preview:"):
-                            label = label[8:].strip()
+                        label = _preview_label(display_text)
                         if label:
                             target.setText(label)
                     except RuntimeError:
@@ -15673,19 +15736,8 @@ class PlaylistSidebar(QWidget):
                         target.setData(Qt.ItemDataRole.UserRole + 4, thumbnail_path)
                     except RuntimeError:
                         pass
-                # Keep the temporary section pinned above the real queue (header inserted by chrome).
-                try:
-                    row = lw.row(target)
-                    if row > 0:
-                        lw.takeItem(row)
-                        lw.insertItem(0, target)
-                except RuntimeError:
-                    pass
             else:
-                label = (display_text or "").strip() or url
-                if label.lower().startswith("preview ·"):
-                    label = label[9:].strip() or url
-                item = QListWidgetItem(label)
+                item = QListWidgetItem(_preview_label(display_text))
                 item.setData(Qt.ItemDataRole.UserRole, url)
                 item.setData(PLAYLIST_DIGEST_PREVIEW_ROLE, True)
                 item.setData(Qt.ItemDataRole.UserRole + 1, False)
@@ -15696,9 +15748,60 @@ class PlaylistSidebar(QWidget):
                     item.setToolTip(f"Digest preview (not added to album list)\n{url}")
                 except Exception:
                     pass
-                # Top of the list; "Previewing" header is inserted above by section chrome.
-                lw.insertItem(0, item)
                 target = item
+                # Insert after an existing top header if present; else at 0 (chrome adds header).
+                insert_at = 0
+                try:
+                    if lw.count() > 0 and self._playlist_list_item_is_digest_preview_header_row(
+                        lw.item(0)
+                    ):
+                        insert_at = 1
+                except RuntimeError:
+                    insert_at = 0
+                lw.insertItem(insert_at, item)
+
+            # Pin [header?][preview] as a block at the top without yanking preview above header.
+            try:
+                prow = lw.row(target)
+            except RuntimeError:
+                prow = -1
+            if prow > 1:
+                header = None
+                try:
+                    maybe = lw.item(prow - 1)
+                    if self._playlist_list_item_is_digest_preview_header_row(maybe):
+                        header = maybe
+                except RuntimeError:
+                    header = None
+                if header is not None:
+                    try:
+                        hrow = lw.row(header)
+                        lw.takeItem(max(hrow, prow))
+                        lw.takeItem(min(hrow, prow))
+                        lw.insertItem(0, header)
+                        lw.insertItem(1, target)
+                    except RuntimeError:
+                        pass
+                else:
+                    try:
+                        lw.takeItem(prow)
+                        # Prefer slot under existing top header.
+                        insert_at = 0
+                        if lw.count() > 0 and self._playlist_list_item_is_digest_preview_header_row(
+                            lw.item(0)
+                        ):
+                            insert_at = 1
+                        lw.insertItem(insert_at, target)
+                    except RuntimeError:
+                        pass
+            elif prow == 1:
+                # Already under row 0 — only move if row 0 is not the Previewing header.
+                try:
+                    if not self._playlist_list_item_is_digest_preview_header_row(lw.item(0)):
+                        lw.takeItem(1)
+                        lw.insertItem(0, target)
+                except RuntimeError:
+                    pass
         finally:
             self._end_inline_tracks_list_mutation(state)
 
@@ -15730,10 +15833,8 @@ class PlaylistSidebar(QWidget):
                 )
             except Exception:
                 logger.debug("digest preview set_current_item failed", exc_info=True)
-        # Only pin the ephemeral Previewing section to the top. When the release is
-        # already a real queue row (e.g. Chiptronica after Add), setValue(0) jumped the
-        # playlist to the top on every Preview re-apply / hydrate for that URL.
-        if existing_real is None and self._playlist_list_item_is_digest_preview_row(target):
+        # Pin scroll only when we actually rebuilt/moved the section.
+        if self._playlist_list_item_is_digest_preview_row(target):
             try:
                 sb = lw.verticalScrollBar()
                 if sb is not None:

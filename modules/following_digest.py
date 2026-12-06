@@ -1319,7 +1319,33 @@ class FollowingDigestDialog(QDialog):
         try:
             win = self.parent_window
             if win is not None and hasattr(win, "clear_digest_preview_from_playlist"):
-                win.clear_digest_preview_from_playlist()
+                # Keep settings + in-memory Preview when Dig closes so the Previewing section
+                # stays while that release is still loaded (and so restart can restore it).
+                # Add / navigate-away paths clear settings explicitly.
+                keep_preview = False
+                try:
+                    preview = (getattr(win, "_digest_preview_url", None) or "").strip()
+                    if not preview and isinstance(getattr(win, "settings", None), dict):
+                        preview = (win.settings.get("digest_preview_url") or "").strip()
+                    current = ""
+                    if getattr(win, "web_view", None) is not None and win.web_view is not None:
+                        try:
+                            current = (win.web_view.url().toString() or "").strip()
+                        except Exception:
+                            current = ""
+                    if not current and isinstance(getattr(win, "settings", None), dict):
+                        current = (win.settings.get("last_played_url") or "").strip()
+                    if (
+                        preview
+                        and current
+                        and hasattr(win, "_digest_preview_urls_same_release")
+                        and win._digest_preview_urls_same_release(preview, current)
+                    ):
+                        keep_preview = True
+                except Exception:
+                    keep_preview = False
+                if not keep_preview:
+                    win.clear_digest_preview_from_playlist(clear_settings=False)
             if win is not None and hasattr(win, "_on_following_digest_closed"):
                 win._on_following_digest_closed()
         except Exception:
@@ -2303,21 +2329,20 @@ class FollowingDigestDialog(QDialog):
 
     def _continue_preview_after_paint(self, url: str, display: str | None) -> None:
         """Mini-list + load after the busy border has had a frame to paint."""
+        win = self.parent_window
+        # Install the Previewing section BEFORE starting load_url so playlist rebuilds /
+        # update_current_item during load don't flash an empty header then re-add it.
+        if win and url and hasattr(win, "ensure_digest_preview_in_playlist"):
+            try:
+                win.ensure_digest_preview_in_playlist(url, display_text=display)
+            except Exception:
+                logger.debug("digest preview ensure playlist row failed", exc_info=True)
         try:
             self._show_preview_tracklist(url)
             self._flush_digest_ui_before_load()
             self._defer_load_release_url(url)
         except Exception:
             logger.debug("digest preview continue failed", exc_info=True)
-        win = self.parent_window
-        if win and url and hasattr(win, "ensure_digest_preview_in_playlist"):
-            def _mirror(u=url, d=display, w=win):
-                try:
-                    w.ensure_digest_preview_in_playlist(u, display_text=d)
-                except Exception:
-                    logger.debug("digest preview ensure playlist row failed", exc_info=True)
-
-            QTimer.singleShot(0, _mirror)
 
     def _on_add(self, url: str) -> None:
         win = self.parent_window

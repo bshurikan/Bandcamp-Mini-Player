@@ -29,7 +29,7 @@ Native HTTP (metadata, streams, fan / wishlist) uses pinned Chrome TLS profiles 
 MIT license on GitHub. AppData migrates from the previous product-name folders automatically. The UI says **Bandcamp Mini Player**; the packaged exe name is unchanged this release for seamless upgrades.
 
 ### 5. Playlist nest & house chrome
-Nested playing-album tracks on the Albums tab, Sort Album List, soft-fill hover/checked chrome, and a pile of nest / Preview / scroll fixes (wrong-album nests, Digest-close collapsing the real nest, pin-to-top jumps, `/track/` ↔ `/album/` flash).
+Nested playing-album tracks on the Albums tab, Sort Album List, soft-fill hover/checked chrome, and a pile of nest / Preview / scroll fixes (wrong-album nests, Digest-close collapsing the real nest, pin-to-top jumps, `/track/` ↔ `/album/` flash). Digest **Previewing** survives app restart when that release was last played, without the header flash on reapply.
 
 ## Changelog (vs 4.2.0)
 
@@ -62,5 +62,6 @@ Nested playing-album tracks on the Albums tab, Sort Album List, soft-fill hover/
 - Native INFO/`.exe` autoplay race (albums buffered but stayed silent; Debug logging had been masking it)
 - Rate-limited native resolve: retry once + clear toast (not “No playable data”)
 - Digest spinner geometry; album numbering with nested tracks open
+- Digest Preview restore across restart + stable Previewing header (no appear/disappear flash)
 
 Full details: see `CHANGELOG.md`.

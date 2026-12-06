@@ -65,6 +65,7 @@ Album navigation, Digest Preview, and idle/startup work got a focused pass after
 - Native resolve under Digest/helper load: one bounded retry when the shared Bandcamp budget is cooling down, and a clear “rate-limited” toast instead of a misleading **No playable data**.
 - Digest blank-well loading spinner sitting too low / drifting as the dialog layout settled.
 - Playlist album numbering shifting when nested playing-album tracks are open (numbers now skip nested track rows).
+- **Digest Preview survives restart**: last-previewed release restores on launch (even when it isn’t in the saved playlist), with the **Previewing** section pinned at the top; closing Digest while that release is still loaded keeps the section; reapply no longer flashes the header.
 
 ### Distribution
 - Packaging stamps **4.2.1** (app `__version__`, Inno Setup → `BandcampMiniPlayer-Setup-4.2.1`, PE version resources, `launcher_manifest.json`).

@@ -3125,8 +3125,16 @@ class PlayerWindow(QMainWindow):
         if self._last_played_url:
             # Extract URLs from playlist objects for comparison
             playlist_urls = [item.get("url") if isinstance(item, dict) else item for item in playlist]
-            # Verify last played URL is still in playlist (or allow it anyway for flexibility)
-            if self._last_played_url in playlist_urls or not playlist:
+            # Digest Preview URLs are ephemeral (not in the saved playlist). Prefer last_played
+            # when it matches the persisted Preview so restart resumes that release + section.
+            allow_outside_playlist = self._startup_allows_last_played_outside_playlist(
+                self._last_played_url
+            )
+            if (
+                self._last_played_url in playlist_urls
+                or not playlist
+                or allow_outside_playlist
+            ):
                 self._initial_url_pending = self._last_played_url
             elif playlist:
                 # Last played URL not in playlist, use first item instead
@@ -3136,6 +3144,13 @@ class PlayerWindow(QMainWindow):
             # No last played URL, use first in playlist
             first_item = playlist[0]
             self._initial_url_pending = first_item.get("url") if isinstance(first_item, dict) else first_item
+
+        # Digest Preview is ephemeral in the list UI; rehydrate from settings when startup
+        # will load that same release so the Previewing section survives app restart.
+        try:
+            self._hydrate_digest_preview_from_settings_for_startup()
+        except Exception:
+            logger.debug("startup digest preview hydrate failed", exc_info=True)
         
         # Album theme: if we know the first URL, load cached/saved palette now (same as load_url sync path) so
         # _palette and the first apply_theme match — avoids default greys then a second full restyle when cache hits.
@@ -29377,43 +29392,43 @@ class PlayerWindow(QMainWindow):
             apply_cooldown = False
         # Digest Preview must not sit in the nav queue — that reads as "nothing for seconds".
         digest_preview_nav = bool(getattr(self, "_digest_preview_nav_pending", False))
-        if digest_preview_nav:
+        # Startup can rehydrate a persisted Preview for the same release (section survives restart).
+        # Use the load_url arg — ``_is_startup_load`` is assigned later in this method.
+        _startup_arg = bool(is_startup_load) if is_startup_load is not None else False
+        startup_preview_resume = bool(
+            _startup_arg
+            and (getattr(self, "_digest_preview_url", None) or "").strip()
+            and self._digest_preview_urls_same_release(
+                getattr(self, "_digest_preview_url", None) or "",
+                url or "",
+            )
+        )
+        if digest_preview_nav or startup_preview_resume:
             apply_cooldown = False
             self._is_digest_preview_load = True
             self._digest_preview_nav_pending = False
+            if startup_preview_resume:
+                self._digest_preview_playlist_pending = True
+                try:
+                    self._apply_digest_preview_to_all_sidebars()
+                    self._schedule_digest_preview_reapply_passes(startup=True)
+                except Exception:
+                    logger.debug("startup digest preview reapply failed", exc_info=True)
         else:
             self._is_digest_preview_load = False
             # Leaving Digest Preview for a different album: drop the ephemeral Preview
             # section so nested tracks attach under the real queue row (not under a
             # leftover "Previewing" header with the last preview name).
             preview_url = (getattr(self, "_digest_preview_url", None) or "").strip()
+            if not preview_url and isinstance(getattr(self, "settings", None), dict):
+                # Dig close clears memory but keeps settings for restart; still drop
+                # persisted Preview when navigating to a different release.
+                preview_url = (self.settings.get("digest_preview_url") or "").strip()
             if preview_url and url_norm:
-                try:
-                    from modules.playlist import _bandcamp_album_url_from_release_url
-
-                    preview_norm = _norm(preview_url)
-                    preview_album = _norm(
-                        _bandcamp_album_url_from_release_url(preview_url) or ""
-                    )
-                    url_album = _norm(_bandcamp_album_url_from_release_url(url) or "")
-                    same_release = bool(
-                        preview_norm
-                        and (
-                            preview_norm == url_norm
-                            or (preview_album and preview_album == url_norm)
-                            or (url_album and url_album == preview_norm)
-                            or (
-                                preview_album
-                                and url_album
-                                and preview_album == url_album
-                            )
-                        )
-                    )
-                except Exception:
-                    same_release = _norm(preview_url) == url_norm
+                same_release = self._digest_preview_urls_same_release(preview_url, url or "")
                 if not same_release:
                     try:
-                        self.clear_digest_preview_from_playlist()
+                        self.clear_digest_preview_from_playlist(clear_settings=True)
                     except Exception:
                         logger.debug(
                             "clear digest preview on non-preview navigation failed",
@@ -32028,7 +32043,11 @@ class PlayerWindow(QMainWindow):
             last = getattr(self, '_last_played_url', None)
             if last:
                 playlist_urls = [item.get("url") if isinstance(item, dict) else item for item in (playlist or [])]
-                if last in playlist_urls or not playlist:
+                if (
+                    last in playlist_urls
+                    or not playlist
+                    or self._startup_allows_last_played_outside_playlist(last)
+                ):
                     return last
                 if playlist:
                     first_item = playlist[0]
@@ -32983,6 +33002,132 @@ class PlayerWindow(QMainWindow):
             self, force_refresh=force_refresh, for_startup=for_startup
         )
 
+    def _normalize_bandcamp_url_for_preview_match(self, url: str) -> str:
+        u = (url or "").strip().rstrip("/").split("?")[0].split("#")[0]
+        if u.startswith("http://"):
+            u = "https://" + u[len("http://") :]
+        return u.lower() if u.startswith("http") else u
+
+    def _startup_allows_last_played_outside_playlist(self, last_played_url: str) -> bool:
+        """True when last_played is a persisted Digest Preview (not in the saved playlist)."""
+        if self.settings is None:
+            return False
+        preview = (self.settings.get("digest_preview_url") or "").strip()
+        last = (last_played_url or "").strip()
+        if not preview or not last:
+            return False
+        try:
+            return self._digest_preview_urls_same_release(preview, last)
+        except Exception:
+            return False
+
+    def _digest_preview_urls_same_release(self, preview_url: str, page_url: str) -> bool:
+        """True when Preview URL and page URL are the same Bandcamp release."""
+        preview_norm = self._normalize_bandcamp_url_for_preview_match(preview_url)
+        url_norm = self._normalize_bandcamp_url_for_preview_match(page_url)
+        if not preview_norm or not url_norm:
+            return False
+        if preview_norm == url_norm:
+            return True
+        try:
+            from modules.playlist import _bandcamp_album_url_from_release_url
+
+            preview_album = self._normalize_bandcamp_url_for_preview_match(
+                _bandcamp_album_url_from_release_url(preview_url) or ""
+            )
+            url_album = self._normalize_bandcamp_url_for_preview_match(
+                _bandcamp_album_url_from_release_url(page_url) or ""
+            )
+            return bool(
+                (preview_album and preview_album == url_norm)
+                or (url_album and url_album == preview_norm)
+                or (preview_album and url_album and preview_album == url_album)
+            )
+        except Exception:
+            return False
+
+    def _persist_digest_preview_settings(self) -> None:
+        """Remember active Digest Preview so a restart can restore the Previewing section."""
+        if self.settings is None:
+            return
+        url = (getattr(self, "_digest_preview_url", None) or "").strip()
+        display = (getattr(self, "_digest_preview_display_text", None) or "").strip()
+        if not url:
+            self._clear_digest_preview_settings(save=False)
+            return
+        changed = False
+        if self.settings.get("digest_preview_url") != url:
+            self.settings["digest_preview_url"] = url
+            changed = True
+        if display:
+            if self.settings.get("digest_preview_display_text") != display:
+                self.settings["digest_preview_display_text"] = display
+                changed = True
+        elif "digest_preview_display_text" in self.settings:
+            self.settings.pop("digest_preview_display_text", None)
+            changed = True
+        if changed:
+            try:
+                self.save_settings()
+            except Exception:
+                logger.debug("persist digest preview settings failed", exc_info=True)
+
+    def _clear_digest_preview_settings(self, *, save: bool = True) -> None:
+        if self.settings is None:
+            return
+        had = False
+        if "digest_preview_url" in self.settings:
+            self.settings.pop("digest_preview_url", None)
+            had = True
+        if "digest_preview_display_text" in self.settings:
+            self.settings.pop("digest_preview_display_text", None)
+            had = True
+        if had and save:
+            try:
+                self.save_settings()
+            except Exception:
+                logger.debug("clear digest preview settings failed", exc_info=True)
+
+    def _hydrate_digest_preview_from_settings_for_startup(self) -> None:
+        """Load persisted Preview into memory when it matches the startup URL."""
+        if self.settings is None:
+            return
+        preview = (self.settings.get("digest_preview_url") or "").strip()
+        if not preview:
+            return
+        initial = (getattr(self, "_initial_url_pending", None) or "").strip()
+        last_played = (self.settings.get("last_played_url") or "").strip()
+        # Prefer last_played when it is the persisted Preview — even if the playlist gate
+        # briefly pointed elsewhere (Preview URLs are not playlist members).
+        if last_played and self._digest_preview_urls_same_release(preview, last_played):
+            if not initial or not self._digest_preview_urls_same_release(preview, initial):
+                self._initial_url_pending = last_played
+                initial = last_played
+                logger.info(
+                    "[Digest Preview] startup resume outside playlist: %s",
+                    last_played,
+                )
+        if not initial or not self._digest_preview_urls_same_release(preview, initial):
+            # Stale Preview for a different album — drop so it does not resurrect later.
+            self._clear_digest_preview_settings(save=True)
+            return
+        self._digest_preview_url = preview
+        display = (self.settings.get("digest_preview_display_text") or "").strip()
+        self._digest_preview_display_text = display or None
+        # Sidebar may not exist yet (lazy playlist); keep pending so load settle re-applies.
+        self._digest_preview_playlist_pending = True
+        logger.info(
+            "[Digest Preview] startup hydrate url=%s display=%s",
+            preview,
+            display or "",
+        )
+        # Apply once playlists exist; retry briefly in case sidebar fills after setup_ui.
+        try:
+            self._apply_digest_preview_to_all_sidebars()
+        except Exception:
+            logger.debug("startup digest preview apply failed", exc_info=True)
+        self._schedule_digest_preview_reapply_passes(startup=True)
+
     def ensure_digest_preview_in_playlist(self, url: str, *, display_text: str | None = None) -> None:
         """Show nested tracks for a digest Preview under that album (ephemeral row if needed)."""
         url = (url or "").strip()
@@ -32991,6 +33136,10 @@ class PlayerWindow(QMainWindow):
         # Remember so nano/IV sidebars created or reloaded later still get the section.
         self._digest_preview_url = url
         self._digest_preview_display_text = (display_text or "").strip() or None
+        try:
+            self._persist_digest_preview_settings()
+        except Exception:
+            logger.debug("ensure digest preview persist failed", exc_info=True)
         # Mid-load: mirror onto every sidebar that already exists (regular/nano/IV). Keep
         # pending so a flush still catches sidebars created later during mode switches.
         if getattr(self, "is_loading", False):
@@ -33036,18 +33185,49 @@ class PlayerWindow(QMainWindow):
         except Exception:
             logger.debug("flush pending digest preview playlist failed", exc_info=True)
 
-    def _schedule_digest_preview_reapply_passes(self) -> None:
-        """Re-assert Digest Preview on all sidebars after mode switches / list rebuilds."""
+    def _schedule_digest_preview_reapply_passes(self, *, startup: bool = False) -> None:
+        """Re-assert Digest Preview on all sidebars after mode switches / list rebuilds.
+
+        Coalesces overlapping schedules so Dig Preview / load settle don't thrash the
+        Previewing header (appear → disappear → appear).
+        """
         if not (getattr(self, "_digest_preview_url", None) or "").strip():
             return
-        for ms in (0, 150, 500):
-            QTimer.singleShot(ms, self._apply_digest_preview_to_all_sidebars)
+        # Startup needs a couple late passes (lazy playlist). Live Dig Preview only needs
+        # one short follow-up — ensure already ran before load_url.
+        delays = (0, 400, 1500) if startup else (0, 350)
+        pending = getattr(self, "_digest_preview_reapply_tokens", None)
+        if not isinstance(pending, set):
+            pending = set()
+            self._digest_preview_reapply_tokens = pending
+        for ms in delays:
+            if ms in pending:
+                continue
+            pending.add(ms)
 
-    def clear_digest_preview_from_playlist(self) -> None:
-        """Remove transient digest Preview album rows from all playlist sidebars."""
+            def _fire(delay=ms):
+                try:
+                    self._digest_preview_reapply_tokens.discard(delay)
+                except Exception:
+                    pass
+                self._apply_digest_preview_to_all_sidebars()
+
+            QTimer.singleShot(ms, _fire)
+
+    def clear_digest_preview_from_playlist(self, *, clear_settings: bool = True) -> None:
+        """Remove transient digest Preview album rows from all playlist sidebars.
+
+        ``clear_settings=False`` keeps the persisted Preview URL (Digest close / shutdown) so a
+        restart can restore the Previewing section when the same release is still last-played.
+        """
         self._digest_preview_url = None
         self._digest_preview_display_text = None
         self._digest_preview_playlist_pending = False
+        if clear_settings:
+            try:
+                self._clear_digest_preview_settings(save=True)
+            except Exception:
+                logger.debug("clear digest preview settings failed", exc_info=True)
         for attr in (
             "playlist_sidebar",
             "nano_playlist_sidebar",

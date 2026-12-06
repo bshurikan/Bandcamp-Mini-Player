@@ -3,7 +3,7 @@
   "release_date": "2026-12-05",
   "release_url": "https://github.com/bshurikan/Bandcamp-Mini-Player/releases/tag/v4.2.1",
   "update_package_url": "https://github.com/bshurikan/Bandcamp-Mini-Player/releases/download/v4.2.1/BandcampMiniPlayer-4.2.1-Update.zip",
-  "update_package_sha256": "00efd0c9653d27f4d71901ff231713cbdaccad2665912625f0a7f984a3a0c780",
+  "update_package_sha256": "2b4b0954cc06a93b5ff2194436659e671357545ebb31028236f8b71216612bce",
   "notes": [
     "v4.2.1 - Following Digest, Nested Album Tracks, major performance improvements, and the open-source Bandcamp Mini Player rebrand.",
     "Following Digest - Discover new releases from artists and labels you follow in a modeless popup. Preview, Add, or Wishlist releases, with a refreshable New from Following playlist. Show on startup is enabled by default.",
@@ -13,6 +13,7 @@
     "Client Challenge - Improved reliability for native metadata, stream, and fan/wishlist requests using pinned Chrome TLS profiles, resolving challenge-related playback failures and false login-expired states.",
     "Native Playback - Fixed an autoplay race that could leave buffered albums silent. Rate-limited track resolution now retries once and displays a clear notification.",
     "Playlist & Interface - Added Sort Album List, refined hover and selection styling, improved Digest caching and wishlist persistence, and fixed album nesting and playlist scroll-position issues.",
+    "Digest Preview - The Previewing section survives app restart when that release was last played, without the header flash on reapply.",
     "Update - Run Setup or extract the Update ZIP over your existing app folder. Settings, playlists, and library are preserved. Existing 4.2.0 installs can use the in-app updater once this release is published."
   ]
 }
